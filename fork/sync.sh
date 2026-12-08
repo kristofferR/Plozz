@@ -7,9 +7,9 @@
 #   patched-release/<n>   upstream's release/<n> plus the same commits (immutable tags)
 #
 # A patch is an ordinary commit on `patched`. The last commit there is generated:
-# it enables the engine's object-audio traits by editing the engine pin in
-# Package.swift and Package.resolved. Upstream rewrites those lines on every
-# engine update, so that commit is recreated here instead of rebased.
+# it rebrands the app as Plozzle (fork/brand.sh) and enables the engine's
+# object-audio traits in Package.swift and Package.resolved. Upstream rewrites
+# those lines all the time, so that commit is recreated here instead of rebased.
 #
 # Usage: fork/sync.sh [--build] [--no-push]
 #   --build    compile the tvOS app for the simulator before pushing
@@ -20,7 +20,7 @@ set -euo pipefail
 upstream_url="https://github.com/brandomoore/Plozz.git"
 branch="patched"
 traits="TrueHDObjectAudio DTSXObjectAudio"
-traits_subject="Enable the engine's height-channel components"
+generated_subject="Build as Plozzle with the engine's height-channel components"
 
 fail() {
   echo "fork/sync.sh: $*" >&2
@@ -51,9 +51,10 @@ export GIT_COMMITTER_NAME GIT_COMMITTER_EMAIL
 scratch="$(mktemp -d)"
 trap 'rm -rf "$scratch"' EXIT
 
-# Commits the generated trait commit on top of HEAD. Its dates come from HEAD,
-# so an unchanged parent always yields the same commit.
-enable_traits() {
+# Commits the generated commit on top of HEAD. Its dates come from HEAD, so an
+# unchanged parent always yields the same commit.
+configure_fork() {
+  fork/brand.sh
   # Add the traits to every engine trait list (the remote pin and the local checkout).
   FORK_TRAITS="$traits" perl -0pi -e '
     s{traits: \[([^\]]*)\]}{
@@ -75,23 +76,23 @@ enable_traits() {
   stamp="$(git log -1 --format=%cI)"
   GIT_AUTHOR_NAME="$GIT_COMMITTER_NAME" GIT_AUTHOR_EMAIL="$GIT_COMMITTER_EMAIL" \
     GIT_AUTHOR_DATE="$stamp" GIT_COMMITTER_DATE="$stamp" \
-    git commit --quiet --all --message "$traits_subject"
+    git commit --quiet --all --message "$generated_subject"
 }
 
-has_traits_commit() {
-  [[ "$(git log -1 --format=%s "$1")" == "$traits_subject" ]]
+has_generated_commit() {
+  [[ "$(git log -1 --format=%s "$1")" == "$generated_subject" ]]
 }
 
 # 1. The branch: upstream main plus the fork's commits.
 git switch --quiet "$branch"
-if has_traits_commit HEAD && git merge-base --is-ancestor upstream/main HEAD; then
+if has_generated_commit HEAD && git merge-base --is-ancestor upstream/main HEAD; then
   echo "fork/sync.sh: $branch already contains upstream main"
 else
-  if has_traits_commit HEAD; then
+  if has_generated_commit HEAD; then
     git reset --quiet --keep HEAD~1
   fi
   git rebase upstream/main
-  enable_traits
+  configure_fork
   echo "fork/sync.sh: $branch is upstream $(git rev-parse --short upstream/main) plus $(git rev-list --count upstream/main..HEAD) commits"
 fi
 
@@ -118,7 +119,7 @@ if [[ -n "$release" ]] && ! git rev-parse --quiet --verify "refs/tags/patched-$r
     git switch --quiet "$branch"
     fail "the fork's commits do not apply to $release; no patched-$release tag was made"
   fi
-  enable_traits
+  configure_fork
   git tag "patched-$release"
   git switch --quiet "$branch"
   echo "fork/sync.sh: tagged patched-$release"
