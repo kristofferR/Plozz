@@ -60,7 +60,7 @@ public enum HeroArtDiagnostics {
 
     /// Where the durable trace is written. Pull it with:
     /// `xcrun devicectl device copy from --domain-type appDataContainer
-    ///  --domain-identifier com.thatcube.Plozz --source Library/Caches/plzheroart.log`
+    ///  --domain-identifier com.kristofferr.Plozzle --source Library/Caches/plzheroart.log`
     private static let fileSink = HeroArtDiagnosticsFileSink(enabled: isEnabled)
 
     #if canImport(OSLog)

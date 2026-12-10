@@ -132,7 +132,7 @@ final class PinnedNavigationBackTests: XCTestCase {
 
     func testBackDuringDestinationHandoffCannotExitOrSkipHomePresentation() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--navigation-handoff-fixture", "--manual-navigation-handoff"]
         app.launch()
         defer { app.terminate() }
@@ -171,7 +171,7 @@ final class PinnedNavigationBackTests: XCTestCase {
 
     private func launch(root: String, arguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--pinned-back-fixture", "--back-root=\(root)"] + arguments
         app.launch()
         return app

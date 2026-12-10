@@ -4,7 +4,7 @@ import XCTest
 @MainActor
 final class DiscMenuTouchInteractionTests: XCTestCase {
     func testArtworkReceivesTapsWithoutToolbarDuplicatesInBothOrientations() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--disc-touch-fixture", "--disc-touch-loading"]
         app.launch()
         defer { app.terminate() }

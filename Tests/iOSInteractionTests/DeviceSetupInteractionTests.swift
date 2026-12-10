@@ -7,7 +7,7 @@ final class DeviceSetupInteractionTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
     }
 
     override func tearDown() async throws {

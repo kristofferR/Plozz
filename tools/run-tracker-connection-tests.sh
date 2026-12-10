@@ -117,7 +117,7 @@ if len(matches)!=1 or matches[0][1]["state"]!="Booted" or (".SimRuntime."+sys.ar
     raise SystemExit("The exact selected simulator must already be booted on the requested platform.")
 ' "$SIMULATOR" "$PLATFORM"
 python3 tools/run-bounded.py 20 "installed production application identity" -- \
-    xcrun simctl get_app_container "$SIMULATOR" com.thatcube.Plozz app |
+    xcrun simctl get_app_container "$SIMULATOR" com.kristofferr.Plozzle app |
     python3 tools/tracker-connection-evidence.py app "$EXPECTED_APP_SHA256" > "$RUN/application.json"
 
 if [[ "$PLATFORM" == iOS ]]; then

@@ -5,7 +5,7 @@ import UIKit
 final class ShareFolderNavigationTests: XCTestCase {
     func testAnimeIsAContentMenuChoiceWithoutASeparateToggle() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--share-folder-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -52,7 +52,7 @@ final class ShareFolderNavigationTests: XCTestCase {
     func testRepeatedDownAdvancesThroughLargeFolderAndRecordsNativeHitches() throws {
         guard #available(tvOS 26.0, *) else { throw XCTSkip("Native hitch metrics require tvOS 26.") }
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--share-folder-fixture"]
         let reusing = ProcessInfo.processInfo.environment["PLOZZ_FOLDER_REUSE_FIXTURE"] == "1"
         if reusing {

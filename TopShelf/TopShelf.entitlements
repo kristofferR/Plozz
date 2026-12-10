@@ -9,7 +9,7 @@
     </array>
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>group.com.thatcube.Plozz</string>
+        <string>group.com.kristofferr.Plozzle</string>
     </array>
 </dict>
 </plist>

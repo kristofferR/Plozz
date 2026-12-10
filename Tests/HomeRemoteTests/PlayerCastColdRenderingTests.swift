@@ -15,7 +15,7 @@ final class PlayerCastColdRenderingTests: XCTestCase {
     }
 
     private func verifyFirstVisit(rightToLeft: Bool = false, flat: Bool = false) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--player-cast-focus-fixture"] + (rightToLeft ? ["--rtl"] : []) + (flat ? ["--flat"] : [])
         app.launch()
         defer { app.terminate() }

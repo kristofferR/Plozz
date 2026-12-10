@@ -35,7 +35,7 @@ final class LiveJellyfinOnboardingInteractionTests: XCTestCase {
         let (data, response) = try await session.data(for: URLRequest(url: url, timeoutInterval: 15))
         XCTAssertEqual((response as? HTTPURLResponse)?.statusCode, 200)
         let connection = try JSONDecoder().decode(Connection.self, from: data)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--live-jellyfin-onboarding", "-com.plozz.syncSetup.enabled", "NO"]
         app.launch()
         defer { app.terminate() }

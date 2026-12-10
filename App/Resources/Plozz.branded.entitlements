@@ -7,7 +7,7 @@
   canonical app's two special capabilities, so we drop them for dev builds:
     * User Management (tvOS system users) — the KeychainStore falls back to the
       normal per-user keychain (shouldFallBack), so sign-in still works single-user.
-    * App Group group.com.thatcube.Plozz — only used to hand snapshots to the Top
+    * App Group group.com.kristofferr.Plozzle — only used to hand snapshots to the Top
       Shelf extension; TopShelfStore guards the nil container, so Top Shelf just
       stays empty. Both are acceptable for a side-by-side test build.
 -->

@@ -60,12 +60,12 @@ public final class MusicLandingCache: Sendable {
     private let maxAge: TimeInterval
 
     private let ioQueue = DispatchQueue(
-        label: "com.thatcube.Plozz.MusicLandingCache.io",
+        label: "com.kristofferr.Plozzle.MusicLandingCache.io",
         qos: .userInitiated,
         attributes: .concurrent
     )
     private let pruneQueue = DispatchQueue(
-        label: "com.thatcube.Plozz.MusicLandingCache.prune",
+        label: "com.kristofferr.Plozzle.MusicLandingCache.prune",
         qos: .background
     )
 

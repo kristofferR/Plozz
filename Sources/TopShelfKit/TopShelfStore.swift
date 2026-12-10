@@ -7,13 +7,13 @@ import Security
 public enum TopShelf {
     /// App Group shared between the app and the Top Shelf extension. Must match
     /// the `com.apple.security.application-groups` entitlement on both targets.
-    public static let appGroupID = "group.com.thatcube.Plozz"
+    public static let appGroupID = "group.com.kristofferr.Plozzle"
 
     /// File name of the snapshot inside the shared container.
     public static let snapshotFileName = "topshelf-snapshot.json"
 
     /// Custom URL scheme Plozz registers for deep links.
-    public static let deepLinkScheme = "plozz"
+    public static let deepLinkScheme = "plozzle"
 
     /// Deep-link host used for "play this item" links.
     public static let itemHost = "item"
@@ -151,7 +151,7 @@ public enum TopShelfStore {
         let key: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrAccessGroup as String: TopShelf.appGroupID,
-            kSecAttrService as String: "com.thatcube.Plozz.TopShelf.partition",
+            kSecAttrService as String: "com.kristofferr.Plozzle.TopShelf.partition",
             kSecAttrAccount as String: "local",
             kSecAttrSynchronizable as String: false
         ]

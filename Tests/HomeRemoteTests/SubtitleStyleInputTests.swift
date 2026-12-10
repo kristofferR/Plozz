@@ -215,7 +215,7 @@ final class SubtitleStyleInputTests: XCTestCase {
     }
 
     private func launchFixture(extra: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--subtitle-style-input-fixture"] + extra
         app.launch()
         return app

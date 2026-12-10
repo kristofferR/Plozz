@@ -23,7 +23,7 @@ targets:
         product: AppShelliOS
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.MobileSourcesTestHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.MobileSourcesTestHost
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -37,7 +37,7 @@ targets:
       - target: LiveTVMobileSourcesFixture
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.MobileSourceNavigationTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.MobileSourceNavigationTests
   LiveTVSearchFixture:
     type: application
     platform: tvOS
@@ -52,7 +52,7 @@ targets:
         product: AppShell
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.SearchTestHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.SearchTestHost
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
   SearchFocusTests:
     type: bundle.unit-test
@@ -67,7 +67,7 @@ targets:
         product: AppShell
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.SearchFocusTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.SearchFocusTests
   SearchRemoteTests:
     type: bundle.ui-testing
     platform: tvOS
@@ -80,7 +80,7 @@ targets:
       - target: LiveTVSearchFixture
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.SearchRemoteTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.SearchRemoteTests
 schemes:
   LiveTVMobileSourcesFixture:
     build:

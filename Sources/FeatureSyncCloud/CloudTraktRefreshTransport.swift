@@ -57,8 +57,8 @@ public actor CloudTraktRefreshTransport: TraktSharedRefreshTransport {
               !isSimulator else { return false }
         // Apple removes distribution profiles; sandbox receipts can also be absent.
         // Only the canonical device app has this profileless distribution fallback.
-        return containerIdentifier == "iCloud.com.thatcube.Plozz"
-            && bundle.bundleIdentifier == "com.thatcube.Plozz"
+        return containerIdentifier == "iCloud.com.kristofferr.Plozzle"
+            && bundle.bundleIdentifier == "com.kristofferr.Plozzle"
     }
 
     /// Unknown capability in the canonical app must fail as "iCloud unavailable",
@@ -69,7 +69,7 @@ public actor CloudTraktRefreshTransport: TraktSharedRefreshTransport {
         #if os(macOS)
         return false
         #else
-        return bundle.bundleIdentifier == "com.thatcube.Plozz" && provisionedContainers(bundle) == nil
+        return bundle.bundleIdentifier == "com.kristofferr.Plozzle" && provisionedContainers(bundle) == nil
         #endif
     }
 

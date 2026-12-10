@@ -3,7 +3,7 @@ import XCTest
 @MainActor
 final class PlayerSkipMarkerPreviewRemoteTests: XCTestCase {
     func testProductionSegmentedExamplesKeepBothMaterialsAndRemoteControlsWithoutStyleOptions() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--skip-marker-preview"]
         app.launch()
         defer { app.terminate() }

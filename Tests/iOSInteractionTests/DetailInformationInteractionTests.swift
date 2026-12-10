@@ -9,7 +9,7 @@ final class DetailInformationInteractionTests: XCTestCase {
         super.setUp()
         continueAfterFailure = false
         MainActor.assumeIsolated {
-            app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+            app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         }
     }
 

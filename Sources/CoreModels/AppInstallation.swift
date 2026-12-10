@@ -7,7 +7,7 @@ public enum AppInstallation: Equatable, Sendable {
 
     public enum IdentityError: Error { case invalidFirstRunIdentifier }
 
-    public static let firstRunBundlePrefix = "com.thatcube.Plozz.first-run."
+    public static let firstRunBundlePrefix = "com.kristofferr.Plozzle.first-run."
     public static let current: Self = {
         do {
             let installation = try Self(bundleIdentifier: Bundle.main.bundleIdentifier)
@@ -22,7 +22,7 @@ public enum AppInstallation: Equatable, Sendable {
 
     public init(bundleIdentifier: String?) throws {
         guard let bundleIdentifier,
-              bundleIdentifier.hasPrefix("com.thatcube.Plozz.first-run") else {
+              bundleIdentifier.hasPrefix("com.kristofferr.Plozzle.first-run") else {
             self = .standard
             return
         }
@@ -40,7 +40,7 @@ public enum AppInstallation: Equatable, Sendable {
     }
 
     public var cloudContainerIdentifier: String {
-        firstRunCaseID == nil ? "iCloud.com.thatcube.Plozz" : "iCloud.com.thatcube.Plozz.FirstRun"
+        firstRunCaseID == nil ? "iCloud.com.kristofferr.Plozzle" : "iCloud.com.kristofferr.Plozzle.FirstRun"
     }
 
     public var pairingServiceType: String {

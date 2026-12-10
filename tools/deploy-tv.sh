@@ -22,7 +22,7 @@
 #                                      # show the Debug first-run reset row
 #
 # Per-branch builds (--branded)
-#   Installs com.thatcube.Plozz.<slug> named "Plozz <slug>", where <slug> comes
+#   Installs com.kristofferr.Plozzle.<slug> named "Plozz <slug>", where <slug> comes
 #   from the current branch, so a branch can be tested on the Apple TV WITHOUT
 #   replacing the real app. It signs against the stripped
 #   App/Resources/Plozz.branded.entitlements, because a brand-new App ID can't
@@ -138,9 +138,9 @@ trap 'apple_build_lease_signal_exit 143' TERM
 trap cleanup_deploy_tv EXIT
 
 # --- Opt-in per-branch app (--branded) ---------------------------------------
-# Installs a SEPARATE app `com.thatcube.Plozz.<slug>` named "Plozz <slug>" so this
+# Installs a SEPARATE app `com.kristofferr.Plozzle.<slug>` named "Plozz <slug>" so this
 # branch can live side-by-side with the canonical app (and other branches') on the
-# Apple TV. Off by default → the canonical `com.thatcube.Plozz`. Because xcodegen
+# Apple TV. Off by default → the canonical `com.kristofferr.Plozzle`. Because xcodegen
 # writes the branded name into the tracked Info.plists, we force a regen here and
 # restore the canonical project + plists on exit so the working tree stays clean.
 if [[ "$BRANDED" == "1" ]]; then
@@ -156,7 +156,7 @@ if [[ "$BRANDED" == "1" ]]; then
   export PLOZZ_TV_APP_ENTITLEMENTS="App/Resources/Plozz.branded.entitlements"
   export PLOZZ_TV_TOPSHELF_ENTITLEMENTS="TopShelf/TopShelf.branded.entitlements"
   REGEN=1
-  echo "▸ Branded build: installing separate app com.thatcube.Plozz.$SLUG (\"Plozz $SLUG\")"
+  echo "▸ Branded build: installing separate app com.kristofferr.Plozzle.$SLUG (\"Plozz $SLUG\")"
   restore_canonical() {
     echo "▸ Restoring canonical project + Info.plists (keeping the tree clean)…"
     git checkout -- App/Resources/Info.plist App/PlozziOS/Info.plist 2>/dev/null || true

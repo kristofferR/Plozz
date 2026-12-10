@@ -28,7 +28,7 @@ final class ProfilePINTransitionInteractionTests: XCTestCase {
 
     private func verifyDirectPlexHandoff(reduceMotion: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--profile-pin-transition-fixture", "--direct-plex-pin"]
         app.launch()
         addTeardownBlock { app.terminate() }
@@ -84,7 +84,7 @@ final class ProfilePINTransitionInteractionTests: XCTestCase {
     private func verifyHandoff(
         reduceMotion: Bool, usesPlex: Bool = false, foregroundLocked: Bool = false
     ) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--profile-pin-transition-fixture"]
         if usesPlex { app.launchArguments.append("--plex-pin") }
         if foregroundLocked { app.launchArguments.append("--foreground-lock") }

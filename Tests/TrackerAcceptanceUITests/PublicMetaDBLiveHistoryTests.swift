@@ -5,7 +5,7 @@ import UIKit
 
 @MainActor
 final class PublicMetaDBLiveHistoryTests: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+    private let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
     private var startedPlayback = false
     private var authorizedLiveRun = false
     private var handlingLiveAPIKey = false

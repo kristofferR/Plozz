@@ -3,7 +3,7 @@ import XCTest
 
 final class MediaDeepLinkTests: XCTestCase {
     func testSupplierGrammarAndIntent() throws {
-        let movie = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/movie/1585239?play"))))
+        let movie = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/movie/1585239?play"))))
         XCTAssertEqual(movie.target, .catalog(namespace: "tmdb", id: "1585239", kind: .movie))
         XCTAssertTrue(movie.play)
         for (path, target) in [
@@ -11,13 +11,13 @@ final class MediaDeepLinkTests: XCTestCase {
             ("tmdb/tv/42", .catalog(namespace: "tmdb", id: "42", kind: .series)),
             ("imdb/tt2543164", .catalog(namespace: "imdb", id: "tt2543164", kind: nil))
         ] {
-            let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://" + path))))
+            let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://" + path))))
             XCTAssertEqual(link.target, target)
             XCTAssertFalse(link.play)
         }
         for path in ["tmdb/0", "tmdb/-1", "tmdb/movie//2", "tmdb/1?play=false", "tmdb/1?play&play",
                      "imdb/1234567", "imdb/tt123X567", "imdb/tt2543164#play", "user@tmdb/1"] {
-            XCTAssertNil(MediaDeepLink.parse(try XCTUnwrap(URL(string: "plozz://" + path))), path)
+            XCTAssertNil(MediaDeepLink.parse(try XCTUnwrap(URL(string: "plozzle://" + path))), path)
         }
     }
 
@@ -29,10 +29,10 @@ final class MediaDeepLinkTests: XCTestCase {
         XCTAssertFalse(parsed.play)
         XCTAssertEqual(parsed.target, .exact(owner: MediaDeepLink.fingerprint("a"), locator: .item("123"), version: nil))
         for suffix in ["123", "123?action=details", "123?account=a", "p1.old?account=a"] {
-            XCTAssertFalse(MediaDeepLink.hasReservedRoute(try XCTUnwrap(URL(string: "plozz://item/" + suffix))))
+            XCTAssertFalse(MediaDeepLink.hasReservedRoute(try XCTUnwrap(URL(string: "plozzle://item/" + suffix))))
         }
 
-        let malformed = try XCTUnwrap(URL(string: "plozz://item/p1.not-a-key"))
+        let malformed = try XCTUnwrap(URL(string: "plozzle://item/p1.not-a-key"))
         XCTAssertTrue(MediaDeepLink.hasReservedRoute(malformed))
         XCTAssertNil(MediaDeepLink.parse(malformed))
         XCTAssertNil(MediaDeepLink.itemURL(accountID: "a", itemID: "../other"))
@@ -41,7 +41,7 @@ final class MediaDeepLinkTests: XCTestCase {
     func testTMDBSeriesPartsUseTheShowIDAndOnlyAcceptNumberedTVRoutes() throws {
         for prefix in ["series/", "tmdb/series/", "tmdb/tv/"] {
             for (suffix, season, episode, play) in [("-2", 2, nil as Int?, false), ("-0-03?play", 0, 3, true)] {
-                let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://\(prefix)42\(suffix)"))))
+                let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://\(prefix)42\(suffix)"))))
                 guard case let .catalog(namespace, id, kind, part) = link.target else { return XCTFail() }
                 XCTAssertEqual(namespace, "tmdb")
                 XCTAssertEqual(id, "42")
@@ -51,13 +51,13 @@ final class MediaDeepLinkTests: XCTestCase {
                 XCTAssertEqual(link.play, play)
             }
         }
-        let shortMovie = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://movie/24428?play"))))
+        let shortMovie = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://movie/24428?play"))))
         XCTAssertEqual(shortMovie.target, .catalog(namespace: "tmdb", id: "24428", kind: .movie))
         XCTAssertTrue(shortMovie.play)
         for path in ["tmdb/42-1", "movie/42-1", "tmdb/movie/42-1-2", "series/042-1", "series/42-",
                      "series/42--1", "series/42-1-", "series/42-1-0", "series/42-1-two", "series/42-1-2-3",
                      "series/42-999999999999999999999", "series/42-1-2?play=true", "series/42-1/2"] {
-            XCTAssertNil(MediaDeepLink.parse(try XCTUnwrap(URL(string: "plozz://" + path))), path)
+            XCTAssertNil(MediaDeepLink.parse(try XCTUnwrap(URL(string: "plozzle://" + path))), path)
         }
     }
 

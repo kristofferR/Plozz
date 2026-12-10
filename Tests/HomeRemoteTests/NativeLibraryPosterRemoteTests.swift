@@ -417,7 +417,7 @@ final class NativeLibraryPosterRemoteTests: XCTestCase {
         }
         continueAfterFailure = false
         executionTimeAllowance = 180
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         XCTAssertNotEqual(app.state, .notRunning, "Never cold-launch or install the application from this runner.")
         // The external driver must verify that runner activation did not replace the app's PID.
         if activate && app.state != .runningForeground { app.activate() }

@@ -40,7 +40,7 @@ final class DeepLinkPlaybackHostedTests: XCTestCase {
     func testAmbiguousPlayLinkWaitsForChoiceThenRechecksAndPinsChosenFile() async throws {
         let host = try await makeHost()
         let probe = host.probe
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/42?play"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/42?play"))))
         var chosen = probe.provider.movie("second").taggingSource("fixture")
         chosen.selectedVersionID = "file-two"
         probe.linkMatches = [probe.provider.movie("first").taggingSource("fixture"), chosen]
@@ -67,7 +67,7 @@ final class DeepLinkPlaybackHostedTests: XCTestCase {
     func testColdMediaLinkOpensDetailsWithoutPlaybackAfterAdmission() async throws {
         let host = try await makeHost(accountsReady: false, authorized: false)
         let probe = host.probe
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://imdb/tt2543164"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://imdb/tt2543164"))))
         probe.linkMatches = [probe.provider.movie("movie").taggingSource("fixture")]
         probe.pendingPlay.enqueue(link)
         probe.accountsReady = true
@@ -81,7 +81,7 @@ final class DeepLinkPlaybackHostedTests: XCTestCase {
     func testLinkedSeasonOpensSeasonDetailsAndOffersResumeForItsEpisode() async throws {
         let host = try await makeHost()
         let probe = host.probe
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://series/42-2?play"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://series/42-2?play"))))
         probe.linkMatches = [MediaItem(id: "season-two", title: "Season 2", kind: .season,
                                        seasonNumber: 2, seriesID: "show", sourceAccountID: "fixture")]
         probe.pendingPlay.enqueue(link)
@@ -95,7 +95,7 @@ final class DeepLinkPlaybackHostedTests: XCTestCase {
     func testProfileChangeDismissesLinkedResumeAndRejectsLateChoice() async throws {
         let host = try await makeHost()
         let probe = host.probe
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/42?play"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/42?play"))))
         var item = probe.provider.movie("resume").taggingSource("fixture")
         item.selectedVersionID = "file-two"
         probe.linkMatches = [item]
@@ -115,7 +115,7 @@ final class DeepLinkPlaybackHostedTests: XCTestCase {
     func testScopedChoiceCannotReplayAfterProfileChanges() async throws {
         let host = try await makeHost()
         let probe = host.probe
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/42?play"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/42?play"))))
         let chosen = probe.provider.movie("first").taggingSource("fixture")
         probe.linkMatches = [chosen, probe.provider.movie("second").taggingSource("fixture")]
         probe.pendingPlay.enqueue(link)
@@ -131,7 +131,7 @@ final class DeepLinkPlaybackHostedTests: XCTestCase {
     func testProfileChangeDuringChoiceRevalidationDiscardsLateAnswer() async throws {
         let host = try await makeHost()
         let probe = host.probe
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/42?play"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/42?play"))))
         let chosen = probe.provider.movie("first").taggingSource("fixture")
         probe.linkMatches = [chosen, probe.provider.movie("second").taggingSource("fixture")]
         probe.pendingPlay.enqueue(link)

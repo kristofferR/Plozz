@@ -49,7 +49,7 @@ final class EmptyPinnedNavigationTests: XCTestCase {
 
     private func launch(start: String = "home") -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--empty-pinned-navigation-fixture", "--empty-pinned-start=\(start)",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"

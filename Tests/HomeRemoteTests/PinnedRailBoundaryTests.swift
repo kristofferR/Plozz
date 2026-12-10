@@ -9,7 +9,7 @@ final class PinnedRailBoundaryTests: XCTestCase {
 
     func testLiveTVExperimentalLabelPreservesNavigationRowGeometry() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--navigation-fixture", "--navigation-short", "--navigation-live-tv"]
         app.launch()
         defer { app.terminate() }
@@ -37,7 +37,7 @@ final class PinnedRailBoundaryTests: XCTestCase {
 
     private func exerciseBoundary(top: Bool, short: Bool) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--navigation-fixture"] + (short ? ["--navigation-short"] : [])
         app.launch()
         defer { app.terminate() }

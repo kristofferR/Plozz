@@ -239,7 +239,7 @@ final class LiveTVCategorySearchInteractionTests: XCTestCase {
 
     private func assertSidebarIconActions(rightToLeft: Bool = false) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--navigation-fixture", "--navigation-live-tv", "--navigation-short", "--navigation-guide",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -298,7 +298,7 @@ final class LiveTVCategorySearchInteractionTests: XCTestCase {
 
     private func assertDeepCategoryGuideReturn(rightToLeft: Bool = false) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--navigation-fixture", "--navigation-live-tv", "--navigation-short", "--navigation-guide",
             "--category-scroll-content", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -382,7 +382,7 @@ final class LiveTVCategorySearchInteractionTests: XCTestCase {
 
     private func assertPinnedNavigationCategoryEntry(rightToLeft: Bool = false) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--navigation-fixture", "--navigation-live-tv", "--navigation-short", "--navigation-guide",
             "--category-search-guide-first", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -1469,9 +1469,9 @@ final class LiveTVCategorySearchInteractionTests: XCTestCase {
     ) -> XCUIApplication {
         continueAfterFailure = false
         #if os(tvOS)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
         app.launchArguments = ["--category-search-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launchArguments.append("--category-preview-\(orientation)")

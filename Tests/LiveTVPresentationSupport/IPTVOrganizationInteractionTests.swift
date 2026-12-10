@@ -8,9 +8,9 @@ final class IPTVOrganizationInteractionTests: XCTestCase {
         super.setUp()
         continueAfterFailure = false
         #if os(tvOS)
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
     }
 

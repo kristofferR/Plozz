@@ -345,7 +345,7 @@ private struct MultiviewGuideFixture: View {
 
 private enum LiveTVRootFixtureStorage {
     static let preferences: LiveTVPreferencesStore = {
-        let suite = "com.thatcube.Plozz.MultiviewGuideFixture"
+        let suite = "com.kristofferr.Plozzle.MultiviewGuideFixture"
         let defaults = UserDefaults(suiteName: suite)!
         if !ProcessInfo.processInfo.arguments.contains("--preserve-multiview-favorites") {
             defaults.removePersistentDomain(forName: suite)

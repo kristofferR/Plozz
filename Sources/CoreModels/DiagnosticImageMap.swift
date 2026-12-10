@@ -31,7 +31,7 @@ public enum DiagnosticImageMap {
         let images: [Image]
     }
 
-    private static let queue = DispatchQueue(label: "com.thatcube.Plozz.DiagnosticImageMap", qos: .utility)
+    private static let queue = DispatchQueue(label: "com.kristofferr.Plozzle.DiagnosticImageMap", qos: .utility)
     private static let logger = Logger(subsystem: "com.plozz.app", category: "diagnostic-images")
     private static let registration: Void = {
         _ = Registry.shared

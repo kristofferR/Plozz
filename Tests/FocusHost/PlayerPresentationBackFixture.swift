@@ -158,7 +158,7 @@ private final class PlayerPresentationBackState {
     var selectedVersion: String?
 
     init() {
-        let suite = "com.thatcube.Plozz.FocusHost.PlayerPresentationBack"
+        let suite = "com.kristofferr.Plozzle.FocusHost.PlayerPresentationBack"
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         self.defaults = defaults

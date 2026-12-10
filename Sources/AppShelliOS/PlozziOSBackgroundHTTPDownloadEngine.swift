@@ -36,13 +36,13 @@ public enum PlozziOSBackgroundSessionBridge {
 
 private enum BackgroundDownloadSession {
     static let shared = BackgroundDownloadCoordinator(
-        identifier: "com.thatcube.Plozz.downloads.managed"
+        identifier: "com.kristofferr.Plozzle.downloads.managed"
     )
 }
 
 private enum BackgroundHLSDownloadSession {
     static let shared = BackgroundHLSDownloadCoordinator(
-        identifier: "com.thatcube.Plozz.downloads.renditions"
+        identifier: "com.kristofferr.Plozzle.downloads.renditions"
     )
 }
 

@@ -6,7 +6,7 @@ import notify
 final class ShowcaseNavigationTests: XCTestCase {
     func testRapidDownTwiceFromFeaturedHeroFocusesSecondShelf() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--stale-showcase-entry", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         defer { app.terminate() }
@@ -51,8 +51,8 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testLoadingDiscoveryCannotHideShortRowGutters() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let release = "com.thatcube.Plozz.DiscoveryShortRow.\(UUID())"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let release = "com.kristofferr.Plozzle.DiscoveryShortRow.\(UUID())"
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--short-showcase-rows", "--showcase-discover-fixture", "--discovery-short-row"
@@ -134,7 +134,7 @@ final class ShowcaseNavigationTests: XCTestCase {
         navigation: String, showsHero: Bool = true, focusStyle: String = "system"
     ) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", navigation, "--short-showcase-rows", "--focus-style=\(focusStyle)",
             showsHero ? "--hero-showcase-home" : "--immersive-home"
@@ -224,7 +224,7 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     private func checkPinnedReturn(showcase: Bool, fromRows: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--cached-home-hero",
             "--home-performance-fixture", "--held-home-artwork"
@@ -266,8 +266,8 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testHeroBoundaryLatencyAcrossNavigationStyles() throws {
         for style in ["--pinned-home", "--top-bar-home", "--native-sidebar-home"] {
-            let start = "com.thatcube.Plozz.HeroBoundary.\(UUID().uuidString)"
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let start = "com.kristofferr.Plozzle.HeroBoundary.\(UUID().uuidString)"
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchEnvironment["PLOZZ_HERO_BOUNDARY_START"] = start
             app.launchArguments = [
                 "--production-home-fixture", style, "--hero-showcase-home", "--cached-home-hero",
@@ -303,7 +303,7 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testFeaturedHeroAndShowcaseRestoreTheSameSlideAndCard() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--hero-showcase-home",
             "--cached-home-hero", "--home-performance-fixture", "--distinct-home-artwork"
@@ -343,7 +343,7 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testFeaturedPosterShelvesWaitForHorizontalBrowsing() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--native-sidebar-home", "--hero-showcase-home",
             "--cached-home-hero", "--short-showcase-rows", "--distinct-home-artwork", "--focus-style=system"
@@ -404,9 +404,9 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     private func checkPartialServerFailure(leavesResume: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let resumeNotification = "com.thatcube.Plozz.HomeFixtureRows.\(UUID().uuidString)"
-        let publicationNotification = "com.thatcube.Plozz.HomeResumePublication.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let resumeNotification = "com.kristofferr.Plozzle.HomeFixtureRows.\(UUID().uuidString)"
+        let publicationNotification = "com.kristofferr.Plozzle.HomeResumePublication.\(UUID().uuidString)"
         app.launchArguments = [
             "--production-home-fixture", "--immersive-home", "--showcase-discover-fixture",
             "--progressive-home-load", "--partial-home-failure"
@@ -475,8 +475,8 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testDiscoverUsesCachedCardsBeforeTheLiveRequestFinishes() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let notification = "com.thatcube.Plozz.HomeFixtureDiscover.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let notification = "com.kristofferr.Plozzle.HomeFixtureDiscover.\(UUID().uuidString)"
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--showcase-discover-fixture", "--cached-showcase-discover"
@@ -503,7 +503,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testDiscoverHeadingClearsFocusedTitlesRatingBadge() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--showcase-discover-fixture", "--cached-showcase-discover", "--showcase-rated-discover"
@@ -529,7 +529,7 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testLargestSeriesPostersKeepRatingAndGenresAboveEachShowcaseHeading() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--hero-showcase-home",
                                "--cached-home-hero", "--cw-density=extraLarge", "--showcase-series-hubs",
                                "--home-artwork-cache-namespace=series-hubs"]
@@ -559,8 +559,8 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testDiscoverReservesItsHeadingBeforeAnUncachedRequestFinishes() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let notification = "com.thatcube.Plozz.HomeFixtureDiscover.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let notification = "com.kristofferr.Plozzle.HomeFixtureDiscover.\(UUID().uuidString)"
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home", "--showcase-discover-fixture"
         ]
@@ -598,9 +598,9 @@ final class ShowcaseNavigationTests: XCTestCase {
     private func checkUnrequestedRowArrival(showcase: Bool, heroDisabled: Bool = false) throws {
         continueAfterFailure = false
         let fullscreen = !showcase && !heroDisabled
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let resumeNotification = "com.thatcube.Plozz.HomeFixtureRows.\(UUID().uuidString)"
-        let recentNotification = "com.thatcube.Plozz.HomeFixtureRecent.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let resumeNotification = "com.kristofferr.Plozzle.HomeFixtureRows.\(UUID().uuidString)"
+        let recentNotification = "com.kristofferr.Plozzle.HomeFixtureRecent.\(UUID().uuidString)"
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--progressive-home-load"]
         app.launchArguments.append(heroDisabled ? "--hero-disabled-home" : showcase ? "--immersive-home" : "--cached-home-hero")
         app.launchEnvironment["PLOZZ_HOME_ROWS_RELEASE_NOTIFICATION"] = resumeNotification
@@ -679,8 +679,8 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testColdHeroShowsResumeWhileRandomLibraryRequestIsPending() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let release = "com.thatcube.Plozz.HomeRandom.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let release = "com.kristofferr.Plozzle.HomeRandom.\(UUID().uuidString)"
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--hero-showcase-home", "--held-random-hero"]
         app.launchEnvironment["PLOZZ_HOME_RANDOM_RELEASE_NOTIFICATION"] = release
         app.launch()
@@ -703,8 +703,8 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     private func checkColdResumeHero(mixed: Bool) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let release = "com.thatcube.Plozz.HomeRecent.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let release = "com.kristofferr.Plozzle.HomeRecent.\(UUID().uuidString)"
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--progressive-home-load",
                                "--hero-showcase-home"]
             + (mixed ? ["--distinct-home-artwork", "--reject-first-hero-art"] : ["--resume-only-hero"])
@@ -757,8 +757,8 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     private func checkColdResumeEntry(navigation: String, showcase: Bool = true, movesToRow: Bool = true) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let release = "com.thatcube.Plozz.HomeFeatured.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let release = "com.kristofferr.Plozzle.HomeFeatured.\(UUID().uuidString)"
         app.launchArguments = ["--production-home-fixture", navigation, "--progressive-home-load",
                                "--pending-featured-hero", "--showcase-discover-fixture"]
             + (showcase ? ["--hero-showcase-home"] : [])
@@ -809,8 +809,8 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testFeaturedShowcaseDownEntersReadyRowBeforeResume() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let notification = "com.thatcube.Plozz.HomeFixtureRows.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let notification = "com.kristofferr.Plozzle.HomeFixtureRows.\(UUID().uuidString)"
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--progressive-home-load",
                                "--hero-showcase-home", "--cached-home-hero"]
         app.launchEnvironment["PLOZZ_HOME_ROWS_RELEASE_NOTIFICATION"] = notification
@@ -912,8 +912,8 @@ final class ShowcaseNavigationTests: XCTestCase {
         focusStyle: String = "system", framed: Bool = false, seriesArtwork: Bool = true
     ) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-        let notification = "com.thatcube.Plozz.HomeFixtureRows.\(UUID().uuidString)"
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+        let notification = "com.kristofferr.Plozzle.HomeFixtureRows.\(UUID().uuidString)"
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--progressive-home-load"]
         if let layout { app.launchArguments.append(layout) }
         if libraryRows { app.launchArguments.append("--progressive-library-rows") }
@@ -978,7 +978,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testNativeSidebarButtonRemainsVisibleWithCarousel() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--native-sidebar-home"]
         app.launch()
         defer { app.terminate() }
@@ -990,7 +990,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testNativeSidebarReturnsToHeroBeforeRevealingHome() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--native-sidebar-home", "--hero-showcase-home",
             "--cached-home-hero", "--home-performance-fixture", "--held-home-artwork",
@@ -1032,7 +1032,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testNativeSidebarButtonRemainsVisibleInShowcase() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--native-sidebar-home", "--immersive-home",
         ]
@@ -1106,7 +1106,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testScheduleBadgeClearsTallLogoDuringHorizontalNavigation() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--showcase-schedule-fixture",
@@ -1141,7 +1141,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testDelayedHomeLoadFinishesAfterBackgrounding() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home", "--slow-home-load",
         ]
@@ -1162,7 +1162,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testNativeVerticalReversalsKeepAnchorsAndHorizontalFocus() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
         ]
@@ -1237,7 +1237,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testEnteringFromSidebarPinsTheRowWhereReturningDoes() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--immersive-home"]
         app.launch()
         defer { app.terminate() }
@@ -1267,7 +1267,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testPendingArtworkNeverGatesHorizontalOrVerticalNavigation() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home", "--held-home-artwork"
         ]
@@ -1306,7 +1306,7 @@ final class ShowcaseNavigationTests: XCTestCase {
 
     func testCarouselHeroGradientNavigationHitches() throws {
         guard #available(tvOS 26.0, *) else { throw XCTSkip("Presented-frame metrics require tvOS 26.") }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--home-performance-fixture", "--distinct-home-artwork",
             "--gradient-performance", "--gradient-black"
@@ -1340,7 +1340,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testHorizontalRowAndHeroAnchorsStayFixed() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--home-performance-fixture", "--distinct-home-artwork",
@@ -1372,7 +1372,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     func testDeepHorizontalTraversalKeepsRowAndHeroAnchorsFixed() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--home-performance-fixture", "--distinct-home-artwork",
@@ -1413,7 +1413,7 @@ final class ShowcaseNavigationTests: XCTestCase {
         guard #available(tvOS 26.0, *) else {
             throw XCTSkip("Presented-frame measurements require tvOS 26.")
         }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--home-performance-fixture", "--distinct-home-artwork",
@@ -1459,7 +1459,7 @@ final class ShowcaseNavigationTests: XCTestCase {
     }
 
     private func checkGeometry(focusStyle: String) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--pinned-home", "--immersive-home",
             "--focus-style=\(focusStyle)",

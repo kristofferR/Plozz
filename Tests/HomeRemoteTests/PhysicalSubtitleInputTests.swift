@@ -6,7 +6,7 @@ final class PhysicalSubtitleInputTests: XCTestCase {
         guard ProcessInfo.processInfo.environment["PLOZZ_SUBTITLE_EXISTING_APP"] == "1" else {
             throw XCTSkip("Requires an explicitly selected physical TV and its already-running Plozz app.")
         }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         XCTAssertEqual(app.state, .runningForeground, "Do not relaunch or replace the current playback session.")
         guard app.state == .runningForeground else { return }
         let exercise = ProcessInfo.processInfo.environment["PLOZZ_SUBTITLE_EXERCISE_INPUT"] == "1"

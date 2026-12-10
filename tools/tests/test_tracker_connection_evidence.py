@@ -64,8 +64,8 @@ class TrackerConnectionEvidenceTests(unittest.TestCase):
     def test_app_or_fixture_bindings_launch_injection_and_capture_are_rejected(self):
         for field, value in (
             ("UITargetAppPath", "__TESTROOT__/Plozz.app"),
-            ("UITargetAppBundleIdentifier", "com.thatcube.Plozz"),
-            ("UITargetAppBundleIdentifier", "com.thatcube.Plozz.FocusHost"),
+            ("UITargetAppBundleIdentifier", "com.kristofferr.Plozzle"),
+            ("UITargetAppBundleIdentifier", "com.kristofferr.Plozzle.FocusHost"),
             ("DependentProductPaths", ["__TESTROOT__/Plozz.app"]),
             ("DependentProductPaths", ["__TESTROOT__/PlozzFocusHost.app"]),
             ("DependentProductPaths", ["__TESTROOT__/Debug-appletvsimulator/PlozzTrackerConnectionTests-Runner.app/../Plozz.app"]),

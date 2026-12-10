@@ -26,7 +26,7 @@ class UnsignedIPATests(unittest.TestCase):
 
     def info(self, platform="ios", extension=False):
         return {
-            "CFBundleIdentifier": "com.thatcube.Plozz.selfbuild" + (".TopShelf" if extension else ""),
+            "CFBundleIdentifier": "com.kristofferr.Plozzle.selfbuild" + (".TopShelf" if extension else ""),
             "CFBundleExecutable": "TopShelf" if extension else "Plozz",
             "CFBundleSupportedPlatforms": [ipa.PLATFORMS[platform][2]],
             "CFBundleShortVersionString": "1.0", "CFBundleVersion": "123",
@@ -109,7 +109,7 @@ class UnsignedIPATests(unittest.TestCase):
                 with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                     ipa.verify_info(dict(self.info(), **{key: value}), "ios")
         with self.assertRaises(ValueError):
-            ipa.verify_info(dict(self.info(), CFBundleIdentifier="com.thatcube.Plozz"), "ios")
+            ipa.verify_info(dict(self.info(), CFBundleIdentifier="com.kristofferr.Plozzle"), "ios")
         with self.assertRaises(ValueError):
             ipa.verify_info(self.info("tvos"), "ios")
         with self.assertRaises(ValueError):

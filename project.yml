@@ -1,6 +1,6 @@
 name: Plozz
 options:
-  bundleIdPrefix: com.thatcube
+  bundleIdPrefix: com.kristofferr
   # English is the source language for App/Resources/Localizable.xcstrings.
   developmentLanguage: en
   deploymentTarget:
@@ -11,7 +11,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.9"
-    DEVELOPMENT_TEAM: N8Z5T4AK3X
+    DEVELOPMENT_TEAM: S5Q742QZEL
     CODE_SIGN_STYLE: Automatic
     TARGETED_DEVICE_FAMILY: "3" # Apple TV
     SWIFT_STRICT_CONCURRENCY: complete
@@ -103,7 +103,7 @@ targets:
         # Home-screen name. Empty ${PLOZZ_NAME_SUFFIX} → "Plozz" (canonical); an
         # opt-in per-branch build sets it to " <slug>" so the separate app reads
         # "Plozz <slug>" and is distinguishable on the Apple TV home screen.
-        CFBundleDisplayName: Plozz${PLOZZ_NAME_SUFFIX}
+        CFBundleDisplayName: Plozzle${PLOZZ_NAME_SUFFIX}
         # tvOS expects image-stack names here. actool's alternate-icon setting
         # emits the dictionary used by iOS, which Apple rejects on tvOS.
         CFBundleIcons:
@@ -267,7 +267,7 @@ targets:
         # Deep links that launch the app straight into playback, used by the
         # Top Shelf extension's cards (e.g. plozz://item/<id>).
         CFBundleURLTypes:
-          - CFBundleURLName: com.thatcube.Plozz.deeplink
+          - CFBundleURLName: com.kristofferr.Plozzle.deeplink
             CFBundleURLSchemes:
               - ${PLOZZ_URL_SCHEME}
               - "$(PRODUCT_BUNDLE_IDENTIFIER).external-player"
@@ -278,11 +278,11 @@ targets:
     settings:
       base:
         # ${PLOZZ_ID_SUFFIX} is EMPTY for a normal (canonical) build → the real
-        # `com.thatcube.Plozz`. An opt-in per-branch build (tools/deploy-*.sh
+        # `com.kristofferr.Plozzle`. An opt-in per-branch build (tools/deploy-*.sh
         # --branded) sets it to ".<slug>" so that branch installs a SEPARATE app
-        # (`com.thatcube.Plozz.<slug>`) side-by-side, never touching the canonical.
+        # (`com.kristofferr.Plozzle.<slug>`) side-by-side, never touching the canonical.
         # generate-project.sh always exports a default so the token expands cleanly.
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz${PLOZZ_ID_SUFFIX}
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle${PLOZZ_ID_SUFFIX}
         PRODUCT_NAME: Plozz
         # Default (empty) OMDb API key so plain builds work with external-ratings
         # enrichment disabled. A real key is supplied via the gitignored
@@ -336,7 +336,7 @@ targets:
       - path: Sources/TopShelfKit/TopShelfContentBuilder.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz${PLOZZ_ID_SUFFIX}.TopShelf
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle${PLOZZ_ID_SUFFIX}.TopShelf
         PRODUCT_NAME: PlozzTopShelf
         INFOPLIST_FILE: TopShelf/Info.plist
         GENERATE_INFOPLIST_FILE: NO
@@ -376,7 +376,7 @@ targets:
     info:
       path: App/PlozziOS/Info.plist
       properties:
-        CFBundleDisplayName: Plozz${PLOZZ_NAME_SUFFIX}
+        CFBundleDisplayName: Plozzle${PLOZZ_NAME_SUFFIX}
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
@@ -460,7 +460,7 @@ targets:
         NSAppTransportSecurity:
           NSAllowsArbitraryLoads: true
         CFBundleURLTypes:
-          - CFBundleURLName: com.thatcube.Plozz.deeplink
+          - CFBundleURLName: com.kristofferr.Plozzle.deeplink
             CFBundleURLSchemes:
               - ${PLOZZ_URL_SCHEME}
               - "$(PRODUCT_BUNDLE_IDENTIFIER).external-player"
@@ -475,7 +475,7 @@ targets:
         MALClientID: "$(MAL_CLIENT_ID)"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz${PLOZZ_ID_SUFFIX}
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle${PLOZZ_ID_SUFFIX}
         PRODUCT_NAME: Plozz
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -534,7 +534,7 @@ targets:
       - path: App/Resources/ReleaseNotes.json
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.FocusHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.FocusHost
         # Match the bundle suffix used by XCTest hitch collection; validate with the fixture's positive control.
         EXECUTABLE_NAME: FocusHost
         GENERATE_INFOPLIST_FILE: YES
@@ -611,7 +611,7 @@ targets:
         UIRequiresFullScreen: false
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.PresentationHost
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.PresentationHost
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES: "Mascot Classic"
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -676,7 +676,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.PresentationTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.PresentationTests
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         # Spatial layout tests call the dynamic engine directly, not only through the app umbrella.
@@ -705,7 +705,7 @@ targets:
       - path: Tests/HomeRemoteTests/PlexHomeOnboardingInteractionTests.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.InteractionTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.InteractionTests
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: PlozziOSPresentationHost
@@ -719,7 +719,7 @@ targets:
       - path: Tests/TrackerAcceptanceUITests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.TrackerConnectionTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.TrackerConnectionTests
         GENERATE_INFOPLIST_FILE: YES
 
   PlozziOSTrackerConnectionTests:
@@ -729,7 +729,7 @@ targets:
       - path: Tests/TrackerAcceptanceUITests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.iOSTrackerConnectionTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.iOSTrackerConnectionTests
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
 
@@ -740,7 +740,7 @@ targets:
       - path: Tests/TrackerAcceptanceHostedTests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.TrackerStateTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.TrackerStateTests
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Plozz.app/Plozz"
         BUNDLE_LOADER: "$(TEST_HOST)"
@@ -754,7 +754,7 @@ targets:
       - path: Tests/TrackerAcceptanceHostedTests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.TrackerStateTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.TrackerStateTests
         TARGETED_DEVICE_FAMILY: "1,2"
         GENERATE_INFOPLIST_FILE: YES
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Plozz.app/Plozz"
@@ -778,7 +778,7 @@ targets:
       - path: Sources/FeatureHomeCore/LibraryTraversalEvidence.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.HomeRemoteTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.HomeRemoteTests
         GENERATE_INFOPLIST_FILE: YES
 
   PlozzFocusTests:
@@ -814,7 +814,7 @@ targets:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thatcube.Plozz.FocusTests
+        PRODUCT_BUNDLE_IDENTIFIER: com.kristofferr.Plozzle.FocusTests
         GENERATE_INFOPLIST_FILE: YES
         OTHER_LDFLAGS: "$(inherited) -framework AetherEngine"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PlozzFocusHost.app/FocusHost"

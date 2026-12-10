@@ -23,7 +23,7 @@ final class LibraryNavigationTests: XCTestCase {
 
     func testTMDBEpisodeLinkOpensEpisodeAsTheSubjectWithoutLeavingSearch() async throws {
         let app = try makeApp(fixture: .init(hasLinkedShow: true))
-        let url = try XCTUnwrap(URL(string: "plozz://tmdb/tv/42-2-3"))
+        let url = try XCTUnwrap(URL(string: "plozzle://tmdb/tv/42-2-3"))
         try await assertLinkShowsDetail(XCTUnwrap(MediaDeepLink.parse(url)), app: app, expectedTitle: "Moonrise")
     }
 

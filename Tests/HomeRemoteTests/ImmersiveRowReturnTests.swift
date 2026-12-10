@@ -26,7 +26,7 @@ final class ImmersiveRowReturnTests: XCTestCase {
     private func exercise(arguments: [String], name: String, leavesHero: Bool = false) throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = true
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--pinned-home"] + arguments
         app.launch()
         defer { app.terminate() }

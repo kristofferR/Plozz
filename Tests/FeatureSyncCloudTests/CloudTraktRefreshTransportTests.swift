@@ -7,20 +7,20 @@ import TraktService
 
 final class CloudTraktRefreshTransportTests: XCTestCase {
     func testCanonicalDistributionDoesNotRequireAnAppStoreReceipt() throws {
-        let bundle = try fixtureBundle(identifier: "com.thatcube.Plozz")
+        let bundle = try fixtureBundle(identifier: "com.kristofferr.Plozzle")
         XCTAssertNil(bundle.url(forResource: "embedded", withExtension: "mobileprovision"))
         XCTAssertFalse(bundle.appStoreReceiptURL.map { FileManager.default.fileExists(atPath: $0.path) } ?? false)
         XCTAssertTrue(CloudTraktRefreshTransport.permitsCloudKit(
-            containerIdentifier: "iCloud.com.thatcube.Plozz", bundle: bundle, isSimulator: false
+            containerIdentifier: "iCloud.com.kristofferr.Plozzle", bundle: bundle, isSimulator: false
         ))
     }
 
     func testProfilelessFallbackRejectsSimulatorsBrandedAppsAndOtherContainers() throws {
         let cases: [(String, String?, Bool)] = [
-            ("iCloud.com.thatcube.Plozz", "com.thatcube.Plozz", true),
-            ("iCloud.com.thatcube.Plozz", "com.thatcube.Plozz.branch", false),
-            ("iCloud.com.thatcube.Plozz", nil, false),
-            ("iCloud.not.entitled", "com.thatcube.Plozz", false)
+            ("iCloud.com.kristofferr.Plozzle", "com.kristofferr.Plozzle", true),
+            ("iCloud.com.kristofferr.Plozzle", "com.kristofferr.Plozzle.branch", false),
+            ("iCloud.com.kristofferr.Plozzle", nil, false),
+            ("iCloud.not.entitled", "com.kristofferr.Plozzle", false)
         ]
         for (container, identifier, simulator) in cases {
             let bundle = try fixtureBundle(identifier: identifier)
@@ -38,20 +38,20 @@ final class CloudTraktRefreshTransportTests: XCTestCase {
             try provisioningProfile(containers: ["iCloud.not.entitled"])
         ]
         for profile in profiles {
-            let bundle = try fixtureBundle(identifier: "com.thatcube.Plozz", profile: profile)
+            let bundle = try fixtureBundle(identifier: "com.kristofferr.Plozzle", profile: profile)
             XCTAssertFalse(CloudTraktRefreshTransport.permitsCloudKit(
-                containerIdentifier: "iCloud.com.thatcube.Plozz", bundle: bundle, isSimulator: false
+                containerIdentifier: "iCloud.com.kristofferr.Plozzle", bundle: bundle, isSimulator: false
             ))
         }
     }
 
     func testExplicitProvisioningStillAllowsItsContainer() throws {
         let bundle = try fixtureBundle(
-            identifier: "com.thatcube.Plozz",
-            profile: provisioningProfile(containers: ["iCloud.com.thatcube.Plozz"])
+            identifier: "com.kristofferr.Plozzle",
+            profile: provisioningProfile(containers: ["iCloud.com.kristofferr.Plozzle"])
         )
         XCTAssertTrue(CloudTraktRefreshTransport.permitsCloudKit(
-            containerIdentifier: "iCloud.com.thatcube.Plozz", bundle: bundle, isSimulator: false
+            containerIdentifier: "iCloud.com.kristofferr.Plozzle", bundle: bundle, isSimulator: false
         ))
     }
 
@@ -164,8 +164,8 @@ final class CloudTraktRefreshTransportTests: XCTestCase {
     }
 
     func testUnitTestHostDoesNotConstructCloudKitContainer() {
-        XCTAssertFalse(CloudTraktRefreshTransport.isAvailable(containerIdentifier: "iCloud.com.thatcube.Plozz"))
-        XCTAssertFalse(CloudTraktRefreshTransport.requiresCoordination(containerIdentifier: "iCloud.com.thatcube.Plozz"))
+        XCTAssertFalse(CloudTraktRefreshTransport.isAvailable(containerIdentifier: "iCloud.com.kristofferr.Plozzle"))
+        XCTAssertFalse(CloudTraktRefreshTransport.requiresCoordination(containerIdentifier: "iCloud.com.kristofferr.Plozzle"))
         // Construction stays lazy even when an unentitled caller bypasses bootstrap.
         _ = CloudTraktRefreshTransport(containerIdentifier: "iCloud.not.entitled")
     }

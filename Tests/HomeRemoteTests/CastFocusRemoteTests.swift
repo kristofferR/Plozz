@@ -4,7 +4,7 @@ import XCTest
 @MainActor
 final class CastFocusRemoteTests: XCTestCase {
     func testSystemCastFocusStaysCircularAndClearOfTheName() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--cast-focus-fixture"]
         app.launch()
         defer { app.terminate() }

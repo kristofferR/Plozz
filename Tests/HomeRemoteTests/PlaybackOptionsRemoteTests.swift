@@ -14,7 +14,7 @@ final class PlaybackOptionsRemoteTests: XCTestCase {
     private func checkMarquee(downloads: Bool) throws {
         try XCTSkipIf(UIAccessibility.isReduceMotionEnabled, "This scenario exercises two moving titles.")
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--subtitle-style-input-fixture", "--production-player-input", "--marquee-tracks"]
         app.launch()
         defer { app.terminate() }
@@ -136,7 +136,7 @@ final class PlaybackOptionsRemoteTests: XCTestCase {
 
     func testBehindLiveTransportEntersTimelineWithoutRemoteCorrection() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--toolbar-footage", "--library-channel-actions", "--preview"]
         app.launch()
         defer { app.terminate() }
@@ -161,7 +161,7 @@ final class PlaybackOptionsRemoteTests: XCTestCase {
     }
 
     private func launchInitiallyFocusedMore() -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-channel-actions", "--more-first-transport", "--reject-more-geometry"]
         addTeardownBlock { app.terminate() }
         app.launch()
@@ -206,7 +206,7 @@ final class PlaybackOptionsRemoteTests: XCTestCase {
 
     private func checkSyncPanel(category: String, syncLabel: String, valueID: String, step: Int) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--subtitle-style-input-fixture", "--production-player-input", "--sync-controls"]
         app.launch()
         defer { app.terminate() }
@@ -270,7 +270,7 @@ final class PlaybackOptionsRemoteTests: XCTestCase {
     }
 
     func testRemoteInlineSpeedZoomSubmenuAndBackUseTheProductionPlayer() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--subtitle-style-input-fixture", "--production-player-input", "--playback-options"]
         app.launch()
         defer { app.terminate() }
@@ -348,7 +348,7 @@ final class PlaybackOptionsRemoteTests: XCTestCase {
 
     func testMovieAndBehindLiveToolbarsOpenMoreAndRestoreRemoteFocus() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         for live in [false, true] {
             app.launchArguments = ["--toolbar-footage"] + (live ? ["--library-channel-actions", "--preview"] :
                 ["--subtitle-style-input-fixture", "--playback-options", "--production-player-input"])
