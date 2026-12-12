@@ -7,7 +7,7 @@ import XCTest
 /// Explicit lifecycle scenarios relaunch it with no custom arguments or environment.
 @MainActor
 final class PublicMetaDBLiveConnectionTests: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+    private let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
     private var entered = false
 
     private enum Failure: Error {

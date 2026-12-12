@@ -8,7 +8,7 @@ final class HomeHeroInteractionTests: XCTestCase {
         try await super.setUp()
         continueAfterFailure = false
         XCUIDevice.shared.orientation = .portrait
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--home-hero-fixture"]
         app.launch()
     }

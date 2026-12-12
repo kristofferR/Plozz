@@ -9,7 +9,7 @@ public enum TraktSharedRefreshBootstrap {
     /// Call before making any Trakt service/outbox. This is independent of the
     /// configuration-sync preference: a shared refresh may not become local just
     /// because that preference or the network is unavailable.
-    public static func install(containerIdentifier: String = "iCloud.com.thatcube.Plozz") {
+    public static func install(containerIdentifier: String = "iCloud.com.kristofferr.Plozzle") {
         guard CloudTraktRefreshTransport.requiresCoordination(containerIdentifier: containerIdentifier) else { return }
         TraktSharedRefresh.shared.configure(.init(
             transport: CloudTraktRefreshTransport(containerIdentifier: containerIdentifier),

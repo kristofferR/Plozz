@@ -43,7 +43,7 @@ final class DeepLinkResumeRemoteTests: XCTestCase {
     }
 
     private func launch(linked: Bool = false) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--deep-link-resume-fixture"]
         if linked { app.launchArguments.append("--linked-file") }
         app.launch()

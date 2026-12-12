@@ -491,7 +491,7 @@ class RunnerFailureTests(unittest.TestCase):
                 performance.package_scheme({"Fixture"}).write(schemes / "PlozzHomeFixtureTests.xcscheme")
                 app = root / ".build/performance-derived-data/tvOS/ui/Build/Products/Debug-appletvsimulator/PlozzFocusHost.app"
                 app.mkdir(parents=True)
-                bundle = "com.thatcube.Plozz.FocusHost"
+                bundle = "com.kristofferr.Plozzle.FocusHost"
                 (app / "Info.plist").write_bytes(plistlib.dumps({
                     "CFBundleIdentifier": bundle, "CFBundleExecutable": "Wrong" if failure == "identity" else "FocusHost",
                 }))

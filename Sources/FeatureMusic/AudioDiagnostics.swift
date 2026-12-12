@@ -11,7 +11,7 @@ import AVFoundation
 ///
 /// ```
 /// xcrun devicectl device copy from --device "Brando TV" --user mobile \
-///   --domain-type appDataContainer --domain-identifier com.thatcube.Plozz \
+///   --domain-type appDataContainer --domain-identifier com.kristofferr.Plozzle \
 ///   --source Library/Caches/audio-diagnostics.log --destination ./audio-diagnostics.log
 /// ```
 ///

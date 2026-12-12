@@ -159,7 +159,7 @@ final class LiveTVLastSeenErasureEntryPointTests: XCTestCase {
         XCTAssertFalse(actualID.isEmpty)
         guard !actualID.isEmpty,
               environment["PLOZZ_IOS_ERASURE_FIXTURE_SIMULATOR_ID"] == actualID,
-              Bundle.main.bundleIdentifier == "com.thatcube.Plozz.PresentationHost",
+              Bundle.main.bundleIdentifier == "com.kristofferr.Plozzle.PresentationHost",
               PlozziOSAppModel.isRunningUnitTests else {
             throw FixtureError.unownedSandbox
         }

@@ -125,7 +125,7 @@ def prepare_public_config(source):
 
 def verify_info(info, platform, *, extension=False, app_version=None):
     suffix = ".TopShelf" if extension else ""
-    if info.get("CFBundleIdentifier") != "com.thatcube.Plozz.selfbuild" + suffix:
+    if info.get("CFBundleIdentifier") != "com.kristofferr.Plozzle.selfbuild" + suffix:
         raise ValueError("Unexpected self-build bundle identity")
     if info.get("CFBundleSupportedPlatforms") != [PLATFORMS[platform][2]]:
         raise ValueError("IPA must contain the selected device platform")

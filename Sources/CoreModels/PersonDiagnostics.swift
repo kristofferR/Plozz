@@ -42,7 +42,7 @@ public enum PersonDiagnostics {
 
     /// Where the durable trace is written. Pull it with:
     /// `xcrun devicectl device copy from --domain-type appDataContainer
-    ///  --domain-identifier com.thatcube.Plozz --source Library/Caches/plzperson.log`
+    ///  --domain-identifier com.kristofferr.Plozzle --source Library/Caches/plzperson.log`
     private static let fileSink = PersonDiagnosticsFileSink(enabled: isEnabled)
 
     #if canImport(OSLog)

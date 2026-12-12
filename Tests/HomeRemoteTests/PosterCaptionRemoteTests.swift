@@ -4,7 +4,7 @@ import XCTest
 @MainActor
 final class PosterCaptionRemoteTests: XCTestCase {
     func testLongNativeCaptionStillScrollsAndResetsWhenFocusLeaves() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--poster-caption-fixture", "--poster-caption-long-title"]
         app.launch()
         defer { app.terminate() }
@@ -33,7 +33,7 @@ final class PosterCaptionRemoteTests: XCTestCase {
     }
 
     func testRapidFocusDoesNotLeaveCaptionsBrightOrDisplaced() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--poster-caption-fixture"]
         app.launch()
         defer { app.terminate() }

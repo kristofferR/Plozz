@@ -10,7 +10,7 @@ import plistlib
 import re
 import sys
 
-APP_ID = "com.thatcube.Plozz"
+APP_ID = "com.kristofferr.Plozzle"
 METHODS = {
     "tvOS": {
         "negative": "PublicMetaDBLiveConnectionTests/testLivePairingCancellationAndInvalidKey()",

@@ -49,7 +49,7 @@ public enum TopShelfPosterComposer {
             try output.write(to: destination, options: .atomic)
             return destination
         } catch {
-            Logger(subsystem: "com.thatcube.Plozz", category: "TopShelf")
+            Logger(subsystem: "com.kristofferr.Plozzle", category: "TopShelf")
                 .error("Unable to save selected Top Shelf artwork: \(String(describing: error))")
             return nil
         }

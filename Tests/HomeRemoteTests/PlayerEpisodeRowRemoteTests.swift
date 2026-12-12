@@ -477,7 +477,7 @@ final class PlayerEpisodeRowRemoteTests: XCTestCase {
     }
 
     private func launch(arguments: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--episode-row-fixture"] + arguments
         app.launch()
         let ready = app.staticTexts["episode-row-ready"]

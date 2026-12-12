@@ -195,7 +195,7 @@ final class PhysicalHomeRowsFirstTests: XCTestCase {
         executionTimeAllowance = 150
         inputBudget = 120
         started = ProcessInfo.processInfo.systemUptime
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         addTeardownBlock { @MainActor [weak self] in
             guard let self else { return }
             let timeline = XCTAttachment(string: self.events.joined(separator: "\n"))
@@ -391,8 +391,8 @@ final class PhysicalHomeRowsFirstTests: XCTestCase {
             self.add(attachment)
         }
         try waitForWarmConfirmation()
-        let bundleID = environment["PLOZZ_HOME_APP_BUNDLE_ID"] ?? "com.thatcube.Plozz"
-        guard ["com.thatcube.Plozz", "com.thatcube.Plozz.FocusHost"].contains(bundleID) else {
+        let bundleID = environment["PLOZZ_HOME_APP_BUNDLE_ID"] ?? "com.kristofferr.Plozzle"
+        guard ["com.kristofferr.Plozzle", "com.kristofferr.Plozzle.FocusHost"].contains(bundleID) else {
             try fail(.notReady, "Only Plozz or its explicit isolated Home fixture can be measured.")
         }
         event("application bundleID=\(bundleID) isolatedFixture=\(bundleID.hasSuffix(".FocusHost"))")
@@ -1176,7 +1176,7 @@ final class PhysicalHomeRowsFirstTests: XCTestCase {
 
     private func waitForWarmConfirmation() throws {
         #if canImport(notify)
-        let name = "com.thatcube.Plozz.HomeRowsWarm.\(UUID().uuidString).confirmed"
+        let name = "com.kristofferr.Plozzle.HomeRowsWarm.\(UUID().uuidString).confirmed"
         let expectation = XCTestExpectation(description: "Parent confirms existing warm Home without relaunch")
         var token: Int32 = 0
         let status = notify_register_dispatch(name, &token, .main) { [weak self] _ in

@@ -98,7 +98,7 @@ final class PlozziOSDownloadActivity {
             update(records: records, bytesPerSecond: latestRate)
             return
         }
-        let id = "\(Bundle.main.bundleIdentifier ?? "com.thatcube.Plozz").downloads.\(UUID().uuidString)"
+        let id = "\(Bundle.main.bundleIdentifier ?? "com.kristofferr.Plozzle").downloads.\(UUID().uuidString)"
         identifier = id
         do {
             try await scheduler.submit(identifier: id, progress: progress) { [weak self] task in

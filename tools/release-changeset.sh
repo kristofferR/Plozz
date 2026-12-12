@@ -72,7 +72,7 @@ try:
 except Exception:
     sys.exit(1)
 KEY_ID, ISSUER, KEY_PATH = sys.argv[1], sys.argv[2], sys.argv[3]
-BUNDLE = "com.thatcube.Plozz"
+BUNDLE = "com.kristofferr.Plozzle"
 try:
     priv = open(KEY_PATH).read()
 except Exception:

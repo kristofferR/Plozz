@@ -129,7 +129,7 @@ final class TrailerFullscreenRemoteTests: XCTestCase {
     }
 
     private func launch(style: String, extraArguments: [String] = []) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", style, "--hero-showcase-home",
             "--cached-home-hero", "--home-performance-fixture", "--hero-trailer-controls"

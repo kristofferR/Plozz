@@ -7,7 +7,7 @@ final class ProfileNavigationInteractionTests: XCTestCase {
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = [
             "--navigation-interaction-fixture", "--profile-rail-fixture",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"

@@ -5,7 +5,7 @@ final class LargeNativeNavigationRemoteTests: XCTestCase {
     func testProfileRapidHorizontalNavigation() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         let attach = ProcessInfo.processInfo.environment["PLOZZ_PERFORMANCE_ATTACH"] == "1"
         if attach {
             XCTAssertEqual(app.state, .runningForeground)
@@ -401,7 +401,7 @@ final class LargeNativeNavigationRemoteTests: XCTestCase {
 
     private func launch(arguments: [String]) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--large-native-navigation-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ] + arguments

@@ -19,7 +19,7 @@ import Foundation
 /// ```
 /// xcrun devicectl device process launch --device <id> --console \
 ///   --environment-variables '{"PLZBOOT_STDOUT":"1","PLZSCAN_INTERVAL":"0"}' \
-///   com.thatcube.Plozz
+///   com.kristofferr.Plozzle
 /// ```
 ///
 /// Registering a share ends in `ensureScanning`, so opening the interval gate is

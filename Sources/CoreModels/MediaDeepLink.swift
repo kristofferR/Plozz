@@ -73,11 +73,11 @@ public struct MediaDeepLink: Hashable, Sendable {
             body = "i." + encode(Data(itemID.utf8))
         }
         let version = versionID.map { "." + fingerprint($0) } ?? ""
-        return URL(string: "plozz://item/p1.\(owner).\(body)\(version)")
+        return URL(string: "plozzle://item/p1.\(owner).\(body)\(version)")
     }
 
     public static func hasReservedRoute(_ url: URL) -> Bool {
-        guard url.scheme?.lowercased() == "plozz" else { return false }
+        guard url.scheme?.lowercased() == "plozzle" else { return false }
         switch url.host?.lowercased() {
         case "tmdb", "imdb", "movie", "series": return true
         case "item":

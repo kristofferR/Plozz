@@ -6,7 +6,7 @@ final class SeriesHeroCaptureTests: XCTestCase {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PLOZZ_DETAIL_REMOTE_CAPTURE"] == "1",
                           "Open the selected show detail page before running this capture.")
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         app.activate()
         XCTAssertEqual(app.state, .runningForeground)
         let hero = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "detail-hero-"))

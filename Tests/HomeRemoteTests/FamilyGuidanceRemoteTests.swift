@@ -5,7 +5,7 @@ import Vision
 @MainActor
 final class FamilyGuidanceRemoteTests: XCTestCase {
     func testVisibleGuidanceFocusDoesNotScrollThePage() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-layout-guidance",
                                "--detail-layout-scrolling"]
         app.launch()
@@ -64,7 +64,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testClippedGuidanceStillScrollsIntoView() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-layout-guidance",
                                "--detail-layout-scrolling", "--detail-layout-guidance-clipped"]
         app.launch()
@@ -103,7 +103,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     private func checkSummaryFocus(extra: [String], name: String) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-layout-rich"] + extra
         app.launch()
         defer { app.terminate() }
@@ -141,7 +141,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testCastRailKeepsAllPeopleAndNavigationWithoutMore() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -160,7 +160,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testDirectorLeadsCastAndKeepsPersonNavigation() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-cast-crew"]
         app.launch()
         defer { app.terminate() }
@@ -191,7 +191,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testCrossSourcePersonUsesOneCardForAllThreeRoles() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-cast-multiple-roles"]
         app.launch()
         defer { app.terminate() }
@@ -209,7 +209,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testLongDetailsUseTheSameReadableCard() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-single-long-value"]
         app.launch()
         defer { app.terminate() }
@@ -260,7 +260,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
         ]
         try JSONSerialization.data(withJSONObject: example).write(to: url)
         defer { XCTAssertNoThrow(try FileManager.default.removeItem(at: url)) }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture"]
         app.launchEnvironment["PLOZZ_DETAIL_EXAMPLE_PATH"] = url.path
         app.launch()
@@ -364,7 +364,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
         ]
         try JSONSerialization.data(withJSONObject: example).write(to: url)
         defer { XCTAssertNoThrow(try FileManager.default.removeItem(at: url)) }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture"]
         app.launchEnvironment["PLOZZ_DETAIL_EXAMPLE_PATH"] = url.path
         app.launch()
@@ -378,7 +378,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     private func checkUnboxedFocus(extra: [String], name: String) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-layout-rich"] + extra
         app.launch()
         defer { app.terminate() }
@@ -442,7 +442,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testUnboxedSectionMoreRetainsFocusContrastAndExpandsOmittedFacts() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-layout-upcoming",
                                "--detail-many-release-events", "--detail-layout-flat"]
         app.launch()
@@ -462,7 +462,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     func testUnboxedDetailColumnsSupportRemoteExpansionAndScrolling() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--detail-information-fixture", "--detail-layout-rich",
                                "--detail-layout-flat", "--detail-long-filename"]
         app.launch()
@@ -947,7 +947,7 @@ final class FamilyGuidanceRemoteTests: XCTestCase {
     }
 
     private func launch(extra: String? = nil) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--family-guidance-fixture"] + (extra.map { [$0] } ?? [])
         app.launch()
         XCTAssertTrue(app.staticTexts["family-guidance-fixture-ready"].waitForExistence(timeout: 15))

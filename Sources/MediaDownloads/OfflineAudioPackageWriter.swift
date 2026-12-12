@@ -66,7 +66,7 @@ public enum OfflineAudioPackageWriter {
             let work = Work(inputs: inputs, output: output, cancellation: cancellation)
             do {
                 try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-                    DispatchQueue(label: "com.thatcube.Plozz.offline-audio-package", qos: .utility).async {
+                    DispatchQueue(label: "com.kristofferr.Plozzle.offline-audio-package", qos: .utility).async {
                         do {
                             try work.run()
                             continuation.resume()

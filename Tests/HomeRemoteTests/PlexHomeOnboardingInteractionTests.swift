@@ -44,9 +44,9 @@ final class PlexHomeOnboardingInteractionTests: XCTestCase {
 
     private var app: XCUIApplication {
         #if os(tvOS)
-        XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
-        XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
     }
 

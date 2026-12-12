@@ -20,7 +20,7 @@ final class LiveShareWatchStateReadbackTests: XCTestCase {
         #endif
         // The normal application host supplies its own existing Keychain access.
         // Do not change access groups or read through an unentitled helper.
-        XCTAssertEqual(Bundle.main.bundleIdentifier, "com.thatcube.Plozz")
+        XCTAssertEqual(Bundle.main.bundleIdentifier, "com.kristofferr.Plozzle")
         let profile = try XCTUnwrap(environment["PLOZZ_LIVE_WATCH_STATE_PROFILE"])
         let source = try XCTUnwrap(environment["PLOZZ_LIVE_WATCH_STATE_SOURCE"])
         guard !profile.isEmpty, profile.utf8.count <= 512,

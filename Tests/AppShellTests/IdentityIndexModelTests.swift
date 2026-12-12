@@ -127,7 +127,7 @@ final class IdentityIndexModelTests: XCTestCase {
         let b = resolved("b", libraryKind: .mixedLibrary, movies: [show])
         let model = makeWarmModel(namespace: uniqueNamespace(), accounts: { [a, b] })
         func lookup(_ path: String, _ sources: [ResolvedAccount]) async throws -> [MediaItem] {
-            let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://" + path))))
+            let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://" + path))))
             return try await model.resolveMediaLink(link, accounts: sources)
         }
         let both = try await lookup("tmdb/42?play", [a, b])
@@ -136,7 +136,7 @@ final class IdentityIndexModelTests: XCTestCase {
         XCTAssertEqual(typed.map(\.id), ["film"])
         let imdb = try await lookup("imdb/tt2543164", [b])
         XCTAssertEqual(imdb.map(\.sourceAccountID), ["b"])
-        let bare = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/42"))))
+        let bare = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/42"))))
         let visible = try await model.resolveMediaLink(bare, accounts: [a, b],
             scope: .init(accountIDs: ["a", "b"], disabledKeys: ["a:lib"]))
         XCTAssertEqual(visible.map(\.id), ["series"])
@@ -150,7 +150,7 @@ final class IdentityIndexModelTests: XCTestCase {
         let offline = resolved("a", movies: [movie("1", account: "a", tmdb: "42")], itemError: .serverUnreachable)
         let online = resolved("b", movies: [movie("2", account: "b", tmdb: "42")])
         let model = makeWarmModel(namespace: uniqueNamespace(), accounts: { [offline, online] })
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/movie/42"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/movie/42"))))
         let matches = try await model.resolveMediaLink(link, accounts: [offline, online])
         XCTAssertEqual(matches.map(\.sourceAccountID), ["b"])
         do {
@@ -181,7 +181,7 @@ final class IdentityIndexModelTests: XCTestCase {
         let b = resolved("b", libraryKind: .series, movies: [show], children: ["show": [specials, loose], "specials": [double]])
         let model = makeWarmModel(namespace: uniqueNamespace(), accounts: { [a, b] })
         func lookup(_ suffix: String, _ sources: [ResolvedAccount]) async throws -> [MediaItem] {
-            let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://series/42-" + suffix))))
+            let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://series/42-" + suffix))))
             return try await model.resolveMediaLink(link, accounts: sources,
                 scope: .init(accountIDs: ["a", "b"], disabledKeys: ["a:hidden", "b:hidden"]))
         }
@@ -235,7 +235,7 @@ final class IdentityIndexModelTests: XCTestCase {
         second.providerIDs["Imdb"] = "tt0000002"
         let a = resolved("a", movies: [first]), b = resolved("b", movies: [second])
         let model = makeWarmModel(namespace: uniqueNamespace(), accounts: { [a, b] })
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/movie/42"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/movie/42"))))
         let visible = try await model.resolveMediaLink(link, accounts: [a, b],
             scope: .init(accountIDs: ["a", "b"], disabledKeys: ["a:lib"]))
         XCTAssertEqual(visible.map(\.id), ["2"])
@@ -247,7 +247,7 @@ final class IdentityIndexModelTests: XCTestCase {
         let a = resolved("a", movies: [movie("1", account: "a", tmdb: "42")], gate: gate)
         let model = IdentityIndexModel(activeAccounts: { [a] }, namespace: { profile }, onPublish: {},
                                        persistenceStore: InMemoryIdentityIndexStore())
-        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozz://tmdb/42?play"))))
+        let link = try XCTUnwrap(MediaDeepLink.parse(XCTUnwrap(URL(string: "plozzle://tmdb/42?play"))))
         let task = Task { try await model.resolveMediaLink(link, accounts: [a]) }
         let started = await waitUntil { await gate.entered() }
         XCTAssertTrue(started)

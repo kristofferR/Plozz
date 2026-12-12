@@ -5,7 +5,7 @@ import notify
 final class SetupSummaryRemoteTests: XCTestCase {
     func testLibrarySetupEntersRowsAndRemoteReachesContinue() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--added-profile-setup-fixture", "--connected-setup-libraries"]
         app.launch()
         defer { app.terminate() }
@@ -45,8 +45,8 @@ final class SetupSummaryRemoteTests: XCTestCase {
     func testLibraryDiscoveryRespectsFocusDuringSetup() {
         continueAfterFailure = false
         for visitHeader in [false, true] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
-            let release = "com.thatcube.Plozz.library-focus.\(UUID().uuidString)"
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
+            let release = "com.kristofferr.Plozzle.library-focus.\(UUID().uuidString)"
             app.launchArguments = ["--added-profile-setup-fixture", "--connected-setup-libraries"]
             app.launchEnvironment["PLOZZ_SETUP_LIBRARIES_NOTIFICATION"] = release
             app.launch()
@@ -72,7 +72,7 @@ final class SetupSummaryRemoteTests: XCTestCase {
 
     func testMenuRevisitsAddedProfileStepsAndCloseReturnsToPicker() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--added-profile-setup-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -115,7 +115,7 @@ final class SetupSummaryRemoteTests: XCTestCase {
     }
 
     func testPickerKeepsAllMethodsVisibleAndCancelReachable() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--setup-picker-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -132,7 +132,7 @@ final class SetupSummaryRemoteTests: XCTestCase {
     }
 
     func testRemoteReachesLastServerAndProfileWithoutLosingDone() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--setup-summary-fixture"]
         app.launch()
         defer { app.terminate() }

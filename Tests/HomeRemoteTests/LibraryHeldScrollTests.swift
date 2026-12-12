@@ -5,7 +5,7 @@ import UIKit
 final class LibraryHeldScrollTests: XCTestCase {
     func testVisibleCardsAndNavigationAlignInEveryLibraryMode() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         for pinnedSidebar in [true, false] {
             for customFocus in [false, true] {
@@ -71,7 +71,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testLibraryHeaderStaysFixedAcrossModesAndFocusedTabsKeepEvenInsets() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         for pinnedSidebar in [true, false] {
             for opaque in [false, true] {
@@ -133,7 +133,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testLibraryShowcaseKeepsHomesMetadataToRowHeadingSpacing() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         var gaps: [CGFloat] = []
         for homeComparison in [true, false] {
@@ -160,7 +160,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testSelectingEveryLibraryModeKeepsRemoteFocusOnThatTab() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--library-held-scroll-fixture", "--library-interaction-fixture",
             "--library-mode-loading-fixture", "--borderless",
@@ -180,7 +180,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testLibraryModeFocusSurvivesEmptyAndFailedPages() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         for state in ["empty", "failed"] {
             app.launchArguments = [
@@ -198,7 +198,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testCustomLibraryGridKeepsRemoteModeFocus() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--library-held-scroll-fixture", "--library-interaction-fixture",
             "--library-mode-loading-fixture", "--library-mode-custom-focus-fixture",
@@ -221,7 +221,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     private func checkHeaderLetterJump(customFocus: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-held-scroll-fixture", "--library-interaction-fixture"]
         if customFocus { app.launchArguments.append("--library-mode-custom-focus-fixture") }
         app.launch()
@@ -290,7 +290,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testNativeContextMenuNavigationRestoresTheSameScrolledCell() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-held-scroll-fixture", "--library-interaction-fixture", "--all-library-items"]
         app.launch()
         defer { app.terminate() }
@@ -325,7 +325,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testNativeCollectionModeAndPagedMemberNavigation() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-held-scroll-fixture", "--library-interaction-fixture", "--borderless"]
         app.launch()
         defer { app.terminate() }
@@ -385,7 +385,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     func testNativeHoldKeepsScrollingWhileTheNextMetadataPagesArePending() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-held-scroll-fixture", "--borderless", "--delayed-library-page"]
         app.launch()
         defer { app.terminate() }
@@ -422,7 +422,7 @@ final class LibraryHeldScrollTests: XCTestCase {
 
     private func exerciseHold(borderless: Bool, preloaded: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-held-scroll-fixture"]
             + (borderless ? ["--borderless"] : [])
             + (preloaded ? ["--all-library-items"] : [])

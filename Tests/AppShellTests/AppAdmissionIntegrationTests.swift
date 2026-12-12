@@ -706,10 +706,10 @@ final class AppAdmissionIntegrationTests: XCTestCase {
     func testMalformedReservedItemCannotReplaceQueuedTitleWithLegacyPlayback() throws {
         let harness = try makeHarness(profileSetupComplete: true, withAccount: true)
         harness.state.bootstrap()
-        harness.state.handle(url: try XCTUnwrap(URL(string: "plozz://tmdb/42")))
+        harness.state.handle(url: try XCTUnwrap(URL(string: "plozzle://tmdb/42")))
         let request = try XCTUnwrap(harness.state.pendingPlay.request)
         XCTAssertTrue(request.isMediaLink)
-        harness.state.handle(url: try XCTUnwrap(URL(string: "plozz://item/p1.invalid?play")))
+        harness.state.handle(url: try XCTUnwrap(URL(string: "plozzle://item/p1.invalid?play")))
         XCTAssertEqual(harness.state.pendingPlay.request, request)
     }
 

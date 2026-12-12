@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 DEVICE="${PLOZZ_HOME_DEVICE_ID:-${PLOZZ_HOME_ROWS_FIRST:-}}"
-APP_ID="${PLOZZ_HOME_APP_BUNDLE_ID:-com.thatcube.Plozz}"
+APP_ID="${PLOZZ_HOME_APP_BUNDLE_ID:-com.kristofferr.Plozzle}"
 EXPECT_HITCHES="${PLOZZ_HOME_EXPECT_HITCHES:-0}"
 if [[ "${PLOZZ_HOME_HERO_ONE_SHOT:-0}" != "0" ]]; then
   echo "Direct XCTMetric lifecycle capture is unsupported; use the strict first-Down case with external profiling." >&2
@@ -16,7 +16,7 @@ if [[ "$EXPECT_HITCHES" != "0" && "$EXPECT_HITCHES" != "1" ]]; then
   exit 2
 fi
 case "$APP_ID" in
-  com.thatcube.Plozz|com.thatcube.Plozz.FocusHost) ;;
+  com.kristofferr.Plozzle|com.kristofferr.Plozzle.FocusHost) ;;
   *) echo "Only Plozz and its isolated Home fixture are supported." >&2; exit 2 ;;
 esac
 if [[ -z "$DEVICE" ]]; then
@@ -285,7 +285,7 @@ elif [[ "$MODE" == "--measure-right" || "$MODE" == "--measure-left" || "$MODE" =
 fi
 export TEST_RUNNER_PLOZZ_PINNED_NAVIGATION=0
 if [[ "$MODE" == "--run-pinned-navigation" ]]; then
-  [[ "$APP_ID" == "com.thatcube.Plozz" ]] || { echo "Pinned capture requires the existing production app." >&2; exit 2; }
+  [[ "$APP_ID" == "com.kristofferr.Plozzle" ]] || { echo "Pinned capture requires the existing production app." >&2; exit 2; }
   export TEST_RUNNER_PLOZZ_HOME_HERO_OFF=0
   export TEST_RUNNER_PLOZZ_PINNED_NAVIGATION=1
   export TEST_RUNNER_PLOZZ_PINNED_ENTER_LIBRARY="${PLOZZ_PINNED_ENTER_LIBRARY:-0}"

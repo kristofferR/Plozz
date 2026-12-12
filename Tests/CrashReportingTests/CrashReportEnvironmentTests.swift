@@ -8,7 +8,7 @@ final class CrashReportEnvironmentTests: XCTestCase {
 
     func testContextUsesTheSuppliedBuildChannel() {
         let context = CrashReportContext.make(
-            bundleIdentifier: "com.thatcube.Plozz",
+            bundleIdentifier: "com.kristofferr.Plozzle",
             version: "2026.8.26",
             build: "3322",
             providers: ["Plex"],
@@ -21,13 +21,13 @@ final class CrashReportEnvironmentTests: XCTestCase {
     /// in Sentry, so it must keep carrying the bundle id.
     func testReleaseNameIdentifiesTheBundle() {
         let context = CrashReportContext.make(
-            bundleIdentifier: "com.thatcube.Plozz.my-branch",
+            bundleIdentifier: "com.kristofferr.Plozzle.my-branch",
             version: "2026.8.26",
             build: "3322",
             providers: [],
             environment: "debug"
         )
-        XCTAssertEqual(context.releaseName, "com.thatcube.Plozz.my-branch@2026.8.26+3322")
+        XCTAssertEqual(context.releaseName, "com.kristofferr.Plozzle.my-branch@2026.8.26+3322")
         XCTAssertEqual(context.build, "3322")
     }
 
@@ -93,7 +93,7 @@ final class CrashReportEnvironmentTests: XCTestCase {
     @MainActor
     private func context(_ environment: String) -> CrashReportContext {
         CrashReportContext(
-            releaseName: "com.thatcube.Plozz@1+1",
+            releaseName: "com.kristofferr.Plozzle@1+1",
             version: "1",
             build: "1",
             environment: environment,

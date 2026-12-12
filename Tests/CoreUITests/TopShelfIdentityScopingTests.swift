@@ -53,7 +53,7 @@ final class TopShelfIdentityScopingTests: XCTestCase {
 
     func testMalformedOrAmbiguousActionCannotFallThroughToPlayback() {
         for query in ["action=unknown", "action=", "action", "action=details&action=play", "account=a&account=b"] {
-            XCTAssertNil(TopShelf.itemReference(from: URL(string: "plozz://item/1?\(query)")!), query)
+            XCTAssertNil(TopShelf.itemReference(from: URL(string: "plozzle://item/1?\(query)")!), query)
         }
     }
 

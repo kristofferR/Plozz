@@ -6,7 +6,7 @@ final class NativePosterComparisonTests: XCTestCase {
     func testInspectNativeInitializationDefaults() throws {
         #if targetEnvironment(simulator)
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PLOZZ_NATIVE_POSTER_COMPARISON"] == "1")
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         app.launchArguments = ["--native-poster-comparison"]
         app.launch()
@@ -34,7 +34,7 @@ final class NativePosterComparisonTests: XCTestCase {
         #if targetEnvironment(simulator)
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PLOZZ_NATIVE_POSTER_COMPARISON"] == "1")
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         var measurements: [[String: Any]] = []
         for style in ["Default", "High Contrast"] {

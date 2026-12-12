@@ -4,7 +4,7 @@
 <dict>
     <key>com.apple.security.application-groups</key>
     <array>
-        <string>group.com.thatcube.Plozz</string>
+        <string>group.com.kristofferr.Plozzle</string>
     </array>
     <!-- Push Notifications. tvOS does NOT rely on background push to sync: the
          system aggressively suspends/terminates apps there, so CKSyncEngine can't
@@ -33,7 +33,7 @@
          ID's devices. NEVER stores tokens/passwords. -->
     <key>com.apple.developer.icloud-container-identifiers</key>
     <array>
-        <string>iCloud.com.thatcube.Plozz</string>
+        <string>iCloud.com.kristofferr.Plozzle</string>
     </array>
     <key>com.apple.developer.icloud-services</key>
     <array>

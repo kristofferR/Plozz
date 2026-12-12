@@ -22,7 +22,7 @@ final class LiveContentRefreshInteractionTests: XCTestCase {
               broker.user == nil, broker.password == nil, broker.query == nil,
               broker.fragment == nil else { throw LiveRefreshError.invalidBroker }
         try await change("prepare", provider: provider, scope: scope, broker: broker)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--live-content-refresh-fixture"]
         app.launchEnvironment = [
             "PLOZZ_LIVE_REFRESH_BROKER": value,

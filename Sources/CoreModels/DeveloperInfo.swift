@@ -24,7 +24,7 @@ public enum DeveloperInfo {
     /// The App Group the Top Shelf extension shares with the app. Absent in
     /// `--branded` builds (a fresh App ID can't auto-provision it), which is the
     /// single most common "why is this build behaving differently" cause.
-    public static let appGroupID = "group.com.thatcube.Plozz"
+    public static let appGroupID = "group.com.kristofferr.Plozzle"
 
     public static func snapshot(
         bundle: Bundle = .main,

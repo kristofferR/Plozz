@@ -9,7 +9,7 @@ final class ContinueWatchingDetailsInteractionTests: XCTestCase {
         super.setUp()
         continueAfterFailure = false
         MainActor.assumeIsolated {
-            app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+            app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         }
     }
 
@@ -41,7 +41,7 @@ final class ContinueWatchingDetailsInteractionTests: XCTestCase {
 
     func testBothContinueWatchingActionsResumePlexEpisodeAtFiveMinutes() {
         for action in [[], ["--play-from-row"]] {
-            let name = "com.thatcube.Plozz.ResumedEpisode.\(UUID().uuidString)"
+            let name = "com.kristofferr.Plozzle.ResumedEpisode.\(UUID().uuidString)"
             let playing = XCTestExpectation(description: "The episode reports playing beyond its saved five-minute position")
             var token: Int32 = 0
             XCTAssertEqual(notify_register_dispatch(name, &token, .main) { _ in playing.fulfill() }, UInt32(NOTIFY_STATUS_OK))

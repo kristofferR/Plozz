@@ -9,10 +9,10 @@ import UIKit
 final class DiscReviewScreenshotTests: XCTestCase {
     private func launch(_ scenario: String) -> XCUIApplication {
         #if os(tvOS)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
         XCUIDevice.shared.orientation = .landscapeLeft
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
         app.launchArguments = ["--disc-review-fixture", scenario]
         app.launch()
@@ -198,11 +198,11 @@ final class DiscReviewScreenshotTests: XCTestCase {
 
     func testCapturePlaybackSetting() {
         #if os(tvOS)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--read-ahead-settings-fixture", "--playback-settings-workspace"]
         #else
         XCUIDevice.shared.orientation = UIDevice.current.userInterfaceIdiom == .phone ? .portrait : .landscapeLeft
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--playback-settings-fixture", "--share-only-playback"]
         #endif
         app.launch()
@@ -292,9 +292,9 @@ final class DiscReviewScreenshotTests: XCTestCase {
 
 @MainActor final class AtlasUI: XCTestCase {
     #if os(tvOS)
-    let app = XCUIApplication(bundleIdentifier:"com.thatcube.Plozz.FocusHost")
+    let app = XCUIApplication(bundleIdentifier:"com.kristofferr.Plozzle.FocusHost")
     #else
-    let app = XCUIApplication(bundleIdentifier:"com.thatcube.Plozz.PresentationHost")
+    let app = XCUIApplication(bundleIdentifier:"com.kristofferr.Plozzle.PresentationHost")
     #endif
     func start(_ mode:String, _ args:[String] = []) {
         continueAfterFailure = false

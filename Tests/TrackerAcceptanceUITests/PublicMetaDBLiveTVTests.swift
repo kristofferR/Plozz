@@ -4,7 +4,7 @@ import XCTest
 #if os(tvOS)
 @MainActor
 final class PublicMetaDBLiveTVTests: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+    private let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
     private var authorizedLiveRun = false
     private var startedPlayback = false
 

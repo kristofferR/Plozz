@@ -271,10 +271,10 @@ let package = Package(
         // Selective P7 conversion requires positive MEL/FEL evidence; unknown P7 keeps HDR10.
         // Buffered direct-rendering PCM supports audio-only sync correction without seeking.
         // 7.78.0 keeps Plozz's bounded native subtitle reads and gates MetalFX at tvOS 27.2.
-        localASSEngine.map { .package(path: $0, traits: ["DolbyVisionFelCurves"]) } ?? .package(
+        localASSEngine.map { .package(path: $0, traits: ["DolbyVisionFelCurves", "TrueHDObjectAudio", "DTSXObjectAudio"]) } ?? .package(
             url: "https://github.com/brandomoore/AetherEngine",
             revision: "83952cfc9c29a3ef4812a290e46f81526cb986bc",
-            traits: ["DolbyVisionFelCurves"]
+            traits: ["DolbyVisionFelCurves", "TrueHDObjectAudio", "DTSXObjectAudio"]
         ),
         // NOTE: FFmpegBuild (FFmpeg n8.1.x media libraries) and LibDovi (Dolby Vision
         // RPU parser) are transitive dependencies — AetherEngine declares and

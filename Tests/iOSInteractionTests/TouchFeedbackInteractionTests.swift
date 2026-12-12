@@ -18,7 +18,7 @@ final class TouchFeedbackInteractionTests: XCTestCase {
     private func verifyUpcomingPosterNavigation(fromHome: Bool, show: String = "The Simpsons") throws {
         let previousOrientation = XCUIDevice.shared.orientation
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--upcoming-capture-fixture"]
         if fromHome { app.launchArguments.append("--capture-home") }
         app.launch()
@@ -55,7 +55,7 @@ final class TouchFeedbackInteractionTests: XCTestCase {
     func testUpcomingActualPullHoldsThenSpringsAndPops() throws {
         let previousOrientation = XCUIDevice.shared.orientation
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--upcoming-capture-fixture", "--capture-elasticity"]
         app.launch()
         defer {
@@ -160,7 +160,7 @@ final class TouchFeedbackInteractionTests: XCTestCase {
     func testUpcomingFutureApproachStopsWhileDraggingAndDuringMomentum() throws {
         let previousOrientation = XCUIDevice.shared.orientation
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--upcoming-capture-fixture", "--capture-elasticity"]
         app.launch()
         defer {
@@ -213,7 +213,7 @@ final class TouchFeedbackInteractionTests: XCTestCase {
     }
 
     func testHeroWatchlistAcknowledgesImmediatelyAndOnlyFailureAddsFeedback() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--watchlist-feedback-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -250,7 +250,7 @@ final class TouchFeedbackInteractionTests: XCTestCase {
     }
 
     func testScrubGivesOneTickPerCommitAndPlaybackUpdatesStaySilent() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--touch-feedback-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -277,7 +277,7 @@ final class TouchFeedbackInteractionTests: XCTestCase {
         try XCTSkipIf(UIAccessibility.isReduceTransparencyEnabled, "Native glass needs Reduce Transparency off.")
         let previousOrientation = XCUIDevice.shared.orientation
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--touch-feedback-fixture", "--segmented-touch-feedback"]
         app.launch()
         defer {

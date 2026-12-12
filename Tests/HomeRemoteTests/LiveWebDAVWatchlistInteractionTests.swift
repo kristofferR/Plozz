@@ -159,7 +159,7 @@ final class LiveWebDAVWatchlistInteractionTests: XCTestCase {
         guard let broker = ProcessInfo.processInfo.environment["PLOZZ_WEBDAV_JOURNEY_BROKER"] else {
             throw XCTSkip("Requires an owned simulator and private WebDAV journey broker.")
         }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--live-webdav-watchlist-fixture"]
         app.launchEnvironment["PLOZZ_WEBDAV_JOURNEY_BROKER"] = broker
         app.launch()

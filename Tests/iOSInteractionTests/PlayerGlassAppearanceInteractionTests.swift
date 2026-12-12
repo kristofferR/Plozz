@@ -45,7 +45,7 @@ final class PlayerGlassAppearanceInteractionTests: XCTestCase {
             setTint(originalAmount)
             XCTAssertEqual(tint.value as? String, original, "Restore the owned simulator's original preference.")
         }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-glass-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -92,7 +92,7 @@ final class PlayerGlassAppearanceInteractionTests: XCTestCase {
 
     func testPlayerGlassMatchesNativeCompositorAcrossThemesAndVideo() throws {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-glass-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -145,7 +145,7 @@ final class PlayerGlassAppearanceInteractionTests: XCTestCase {
 
     func testReducedEffectsGroupingInBothAppearances() throws {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-glass-fixture"]
         app.launch()
         defer { app.terminate() }

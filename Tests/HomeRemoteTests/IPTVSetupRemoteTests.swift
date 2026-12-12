@@ -5,7 +5,7 @@ import XCTest
 final class IPTVSetupRemoteTests: XCTestCase {
     func testNativeKeyboardCanReopenAcrossURLAndNameFields() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--iptv-setup-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         defer { app.terminate() }
@@ -30,7 +30,7 @@ final class IPTVSetupRemoteTests: XCTestCase {
 
     func testAdvancedDisclosureExpandsAndCollapsesWithoutMovingFocus() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--iptv-setup-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         defer { app.terminate() }
@@ -76,7 +76,7 @@ final class IPTVSetupRemoteTests: XCTestCase {
 
     func testGuideAndHeaderActionsHavePaddedFocusRows() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--iptv-setup-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         defer { app.terminate() }

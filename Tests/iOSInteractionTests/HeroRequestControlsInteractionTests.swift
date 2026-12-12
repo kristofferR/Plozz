@@ -120,7 +120,7 @@ final class HeroRequestControlsInteractionTests: XCTestCase {
 
     private func launch(_ options: [String]) {
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--hero-request-controls-fixture"] + options
         app.launch()
         XCTAssertTrue(app.buttons["hero-seasons"].waitForExistence(timeout: 10), app.debugDescription)

@@ -27,7 +27,7 @@ import Foundation
 ///
 /// Stream it:
 /// `xcrun devicectl device process launch --device <UDID> --console \
-///   --environment-variables '{"PLZXFAN_STDOUT":"1"}' com.thatcube.Plozz`
+///   --environment-variables '{"PLZXFAN_STDOUT":"1"}' com.kristofferr.Plozzle`
 /// or search `CWSYNC` in Console.app.
 public enum ContinueWatchingDiagnostics {
     /// Emits one already-formatted line under the shared `PLZXFAN` gate.

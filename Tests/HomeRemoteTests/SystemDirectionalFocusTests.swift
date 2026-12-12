@@ -14,7 +14,7 @@ final class SystemDirectionalFocusTests: XCTestCase {
     private func exerciseFeaturedDirections(bright: Bool) throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--focus-navigation-fixture", "--featured-rails"]
             + (bright ? ["--white-artwork"] : [])
         app.launch()
@@ -129,7 +129,7 @@ final class SystemDirectionalFocusTests: XCTestCase {
     func testRemoteDirectionsDoNotRestoreThePreviousCardOrHero() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         try FocusStyleSettingsCaptureTests.withFocusStyle("Default") { _ in
             for borderless in [false, true] {
                 add(try Self.exerciseDirections(in: app, borderless: borderless))

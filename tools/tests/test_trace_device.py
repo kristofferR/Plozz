@@ -60,7 +60,7 @@ class TraceDeviceTests(unittest.TestCase):
             path = Path(directory) / "runner.xctestrun"
             for target in [
                 {"UITargetAppPath": "/Plozz.app"},
-                {"UITargetAppBundleIdentifier": "com.thatcube.Plozz"},
+                {"UITargetAppBundleIdentifier": "com.kristofferr.Plozzle"},
                 {"DependentProductPaths": ["/build/Plozz.app"]},
                 {"DependentProductPaths": ["/build/Another.app"]},
             ]:

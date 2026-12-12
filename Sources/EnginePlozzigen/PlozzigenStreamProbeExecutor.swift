@@ -6,11 +6,11 @@ enum PlozzigenStreamProbeExecutor {
     /// Playback-adjacent header probes remain independent from opt-in detail
     /// scans so enrichment cannot head-of-line block the existing header path.
     private static let headerQueue = DispatchQueue(
-        label: "com.thatcube.Plozz.stream-probe.header",
+        label: "com.kristofferr.Plozzle.stream-probe.header",
         qos: .utility
     )
     private static let detailQueue = DispatchQueue(
-        label: "com.thatcube.Plozz.stream-probe.detail",
+        label: "com.kristofferr.Plozzle.stream-probe.detail",
         qos: .utility
     )
 

@@ -127,7 +127,7 @@ final class CloudSyncSchemaTests: XCTestCase {
 
     func testMediaServiceExposesOnlyMediaSchemaTargets() {
         let configuration = CloudConfigSyncService.Configuration(
-            containerIdentifier: "iCloud.com.thatcube.Plozz",
+            containerIdentifier: "iCloud.com.kristofferr.Plozzle",
             stateFileURL: URL(fileURLWithPath: "unused-media-cloud-state.json"),
             schema: .mediaStateV1,
             isEnabled: { false },
@@ -146,7 +146,7 @@ final class CloudSyncSchemaTests: XCTestCase {
 
     func testServiceConfigurationDefaultsToConfigV3() {
         let configuration = CloudConfigSyncService.Configuration(
-            containerIdentifier: "iCloud.com.thatcube.Plozz",
+            containerIdentifier: "iCloud.com.kristofferr.Plozzle",
             stateFileURL: URL(fileURLWithPath: "unused-config-cloud-state.json"),
             isEnabled: { false },
             captureRecords: { _ in [:] },
@@ -173,7 +173,7 @@ final class CloudSyncSchemaTests: XCTestCase {
             applyRecords: { _ in }
         )
         let configuration = CloudConfigSyncService.Configuration(
-            containerIdentifier: "iCloud.com.thatcube.Plozz",
+            containerIdentifier: "iCloud.com.kristofferr.Plozzle",
             stateFileURL: URL(fileURLWithPath: "unused-config-cloud-state.json"),
             isEnabled: { false },
             captureRecords: { _ in [:] },
