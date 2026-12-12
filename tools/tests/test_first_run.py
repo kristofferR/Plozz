@@ -35,7 +35,7 @@ class FirstRunTests(unittest.TestCase):
         return identity, info, signed
 
     def test_requires_exact_uuid_not_a_branch_or_real_app_identifier(self):
-        for case in ["", "main", "com.thatcube.Plozz", CASE.upper(), CASE + ".extra"]:
+        for case in ["", "main", "com.kristofferr.Plozzle", CASE.upper(), CASE + ".extra"]:
             with self.subTest(case=case), self.assertRaises(ValueError):
                 MODULE.case_identity(case)
         self.assertEqual(MODULE.case_identity(CASE)["bundle"], MODULE.PREFIX + CASE)
@@ -51,13 +51,13 @@ class FirstRunTests(unittest.TestCase):
     def test_wrong_or_shared_signing_capabilities_fail_closed(self):
         identity, info, signed = self.fixture()
         invalid = {
-            "application-identifier": "TEAM.com.thatcube.Plozz",
-            "com.apple.developer.icloud-container-identifiers": ["iCloud.com.thatcube.Plozz"],
+            "application-identifier": "TEAM.com.kristofferr.Plozzle",
+            "com.apple.developer.icloud-container-identifiers": ["iCloud.com.kristofferr.Plozzle"],
             "com.apple.developer.icloud-container-environment": "Production",
             "com.apple.developer.icloud-services": [],
-            "com.apple.developer.ubiquity-kvstore-identifier": "TEAM.com.thatcube.Plozz",
-            "keychain-access-groups": ["TEAM.com.thatcube.Plozz"],
-            "com.apple.security.application-groups": ["group.com.thatcube.Plozz"],
+            "com.apple.developer.ubiquity-kvstore-identifier": "TEAM.com.kristofferr.Plozzle",
+            "keychain-access-groups": ["TEAM.com.kristofferr.Plozzle"],
+            "com.apple.security.application-groups": ["group.com.kristofferr.Plozzle"],
             "com.apple.developer.associated-domains": ["applinks:plozz.app"],
             "com.apple.developer.user-management": [],
             "get-task-allow": False,
@@ -67,13 +67,13 @@ class FirstRunTests(unittest.TestCase):
                 MODULE.verify_identity(info, {**signed, key: value}, identity, "tvos")
         with self.assertRaises(ValueError):
             MODULE.verify_identity(info, {**signed, "com.apple.developer.icloud-container-identifiers": [
-                MODULE.CONTAINER, "iCloud.com.thatcube.Plozz",
+                MODULE.CONTAINER, "iCloud.com.kristofferr.Plozzle",
             ]}, identity, "tvos")
 
     def test_normal_app_and_pairing_routes_cannot_be_installed_as_a_test(self):
         identity, info, signed = self.fixture()
         variants = [
-            {**info, "CFBundleIdentifier": "com.thatcube.Plozz"},
+            {**info, "CFBundleIdentifier": "com.kristofferr.Plozzle"},
             {**info, "NSBonjourServices": [identity["pairingService"], "_plozz-pair._tcp"]},
             {**info, "CFBundleURLTypes": [{"CFBundleURLSchemes": ["plozz"]}]},
         ]

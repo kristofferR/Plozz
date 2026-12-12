@@ -679,7 +679,7 @@ commands = [
   (["xcodebuild"] + Gym::BuildCommandGenerator.options + ["archive"]).join(" ")
 ]
 job = PlozzTestflightPipeline.job(
-  name: "tvOS", app_identifier: "com.thatcube.Plozz", platform: "appletvos",
+  name: "tvOS", app_identifier: "com.kristofferr.Plozzle", platform: "appletvos",
   ipa: ENV.fetch("IPA"), version: "2026.9.17", build_number: "39",
   notes: "TV only", group: "Plozz External"
 )
@@ -886,12 +886,12 @@ begin
         source = r"""
 require ENV.fetch("PIPELINE_HELPER")
 analyser = Object.new
-def analyser.fetch_app_identifier(_); "com.thatcube.Plozz"; end
+def analyser.fetch_app_identifier(_); "com.kristofferr.Plozzle"; end
 def analyser.fetch_app_platform(_); "appletvos"; end
 def analyser.fetch_app_version(_); "2026.9.17"; end
 def analyser.fetch_app_build(_); "38"; end
 job = PlozzTestflightPipeline.job(
-  name: "tvOS", app_identifier: "com.thatcube.Plozz", platform: "appletvos",
+  name: "tvOS", app_identifier: "com.kristofferr.Plozzle", platform: "appletvos",
   ipa: ENV.fetch("IPA"), version: "2026.9.17", build_number: "39",
   notes: "TV only", group: "Plozz External"
 )
@@ -910,13 +910,13 @@ end
         source = r"""
 require ENV.fetch("PIPELINE_HELPER")
 analyser = Object.new
-def analyser.fetch_app_identifier(_); "com.thatcube.Plozz"; end
+def analyser.fetch_app_identifier(_); "com.kristofferr.Plozzle"; end
 def analyser.fetch_app_platform(_); "appletvos"; end
 def analyser.fetch_app_version(_); "2026.9.25"; end
 def analyser.fetch_app_build(_); "45"; end
 def analyser.fetch_info_plist_file(_); JSON.parse(ENV.fetch("PLIST")); end
 job = PlozzTestflightPipeline.job(
-  name: "tvOS", app_identifier: "com.thatcube.Plozz", platform: "appletvos",
+  name: "tvOS", app_identifier: "com.kristofferr.Plozzle", platform: "appletvos",
   ipa: ENV.fetch("IPA"), version: "2026.9.25", build_number: "45",
   release_version: "2026.9.29", release_id: "release/045",
   notes: "TV only", group: "Plozz External"

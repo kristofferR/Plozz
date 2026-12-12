@@ -7,7 +7,7 @@ import XCTest
 final class ImmersiveHomeLayoutTests: XCTestCase {
     func testRowTitlesLineUpWithTheirCards() throws {
         #if targetEnvironment(simulator)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--immersive-home", "--slow-home-load"]
         app.launch()
         defer { app.terminate() }
@@ -39,7 +39,7 @@ final class ImmersiveHomeLayoutTests: XCTestCase {
     /// checking the feather against the navigation icons.
     func testCaptureScrolledRowBesideTheSidebar() throws {
         #if targetEnvironment(simulator)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--pinned-home", "--framed-cards"]
         app.launch()
         defer { app.terminate() }

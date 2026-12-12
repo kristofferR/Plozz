@@ -226,7 +226,7 @@ final class PlozziOSScreenshotDirector {
                 let trimmed = line.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard let self,
                       !trimmed.isEmpty,
-                      let url = URL(string: "plozz://shots/" + trimmed)
+                      let url = URL(string: "plozzle://shots/" + trimmed)
                 else { continue }
                 self.handle(url: url)
             }
@@ -267,7 +267,7 @@ final class PlozziOSScreenshotDirector {
         #if !DEBUG
         return false
         #else
-        guard url.scheme == "plozz",
+        guard url.scheme == "plozzle",
               url.host == "shots",
               let components = URLComponents(url: url, resolvingAgainstBaseURL: false)
         else { return false }

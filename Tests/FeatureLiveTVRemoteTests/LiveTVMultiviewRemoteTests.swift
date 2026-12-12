@@ -1225,8 +1225,8 @@ final class LiveTVMultiviewRemoteTests: XCTestCase {
 
     @MainActor
     private func fixtureApplication() -> XCUIApplication {
-        if Bundle(for: Self.self).bundleIdentifier == "com.thatcube.Plozz.HomeRemoteTests" {
-            return XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        if Bundle(for: Self.self).bundleIdentifier == "com.kristofferr.Plozzle.HomeRemoteTests" {
+            return XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         }
         return XCUIApplication()
     }

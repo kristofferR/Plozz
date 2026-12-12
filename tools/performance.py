@@ -1363,7 +1363,7 @@ class Lane:
         ET.SubElement(tree.getroot().find("TestAction/EnvironmentVariables"), "EnvironmentVariable",
                       key="PLOZZ_PERFORMANCE_ATTACH", value="1", isEnabled="YES")
         derived = self.root / ".build/performance-derived-data/tvOS/ui"
-        bundle_id = "com.thatcube.Plozz.FocusHost"
+        bundle_id = "com.kristofferr.Plozzle.FocusHost"
         workload = getattr(self.args, "workload", "home-navigation")
         if workload == "jellyfin-home":
             if not self.env.get("PLOZZ_JELLYFIN_HOME_BROKER"):
@@ -1451,7 +1451,7 @@ class Lane:
                 if recorder.poll() is not None:
                     raise Failure("Process sampler exited before navigation.")
             else:
-                ready = "com.thatcube.Plozz.Performance." + self.output.name
+                ready = "com.kristofferr.Plozzle.Performance." + self.output.name
                 listener = start("trace-ready", ["notifyutil", "-1", ready])
                 time.sleep(0.2)
                 recorder = start("recorder", [

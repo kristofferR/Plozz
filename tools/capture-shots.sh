@@ -43,7 +43,7 @@ export GIT_CONFIG_PARAMETERS="'safe.bareRepository=all'"
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-BUNDLE_ID="com.thatcube.Plozz"
+BUNDLE_ID="com.kristofferr.Plozzle"
 TEAM="${PLOZZ_TEAM:-N8Z5T4AK3X}"
 
 # The media source. Exported to `*`, so no credentials.

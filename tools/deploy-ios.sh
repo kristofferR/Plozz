@@ -18,7 +18,7 @@
 #                                       #   with the canonical one
 #
 # Per-branch builds (--branded)
-#   Installs com.thatcube.Plozz.<slug> named "Plozz <slug>", where <slug> comes
+#   Installs com.kristofferr.Plozzle.<slug> named "Plozz <slug>", where <slug> comes
 #   from the current branch. Use it to test a branch on a device WITHOUT
 #   replacing the real app — the two coexist on the home screen.
 #
@@ -111,9 +111,9 @@ trap 'apple_build_lease_signal_exit 143' TERM
 trap cleanup_deploy_ios EXIT
 
 # --- Opt-in per-branch app (--branded) ---------------------------------------
-# Installs a SEPARATE app `com.thatcube.Plozz.<slug>` named "Plozz <slug>" so this
+# Installs a SEPARATE app `com.kristofferr.Plozzle.<slug>` named "Plozz <slug>" so this
 # branch lives side-by-side with the canonical app (and other branches') on the
-# device. Off by default → canonical `com.thatcube.Plozz`. Forces a regen and
+# device. Off by default → canonical `com.kristofferr.Plozzle`. Forces a regen and
 # restores the canonical project + tracked Info.plists on exit (xcodegen writes the
 # branded name into them) so the working tree stays clean.
 if [[ "$BRANDED" == "1" ]]; then
@@ -128,7 +128,7 @@ if [[ "$BRANDED" == "1" ]]; then
   # entitlements (all three degrade gracefully — see the branded plist).
   export PLOZZ_IOS_APP_ENTITLEMENTS="App/PlozziOS/PlozziOS.branded.entitlements"
   REGEN=1
-  echo "▸ Branded build: installing separate app com.thatcube.Plozz.$SLUG (\"Plozz $SLUG\")"
+  echo "▸ Branded build: installing separate app com.kristofferr.Plozzle.$SLUG (\"Plozz $SLUG\")"
   restore_canonical() {
     echo "▸ Restoring canonical project + Info.plists (keeping the tree clean)…"
     git checkout -- App/Resources/Info.plist App/PlozziOS/Info.plist 2>/dev/null || true

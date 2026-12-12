@@ -40,7 +40,7 @@ acquire_apple_build_shared_lease "plozz/generate-project"
 install_apple_build_lease_traps
 
 # Per-branch bundle-id / display-name suffixes (see project.yml). Default EMPTY so
-# a normal run generates the canonical `com.thatcube.Plozz` / "Plozz". An opt-in
+# a normal run generates the canonical `com.kristofferr.Plozzle` / "Plozz". An opt-in
 # per-branch build (tools/deploy-*.sh --branded) exports these before calling us so
 # xcodegen expands ${PLOZZ_ID_SUFFIX}/${PLOZZ_NAME_SUFFIX} into a separate app.
 # We MUST export them even when empty — xcodegen leaves an UNSET ${VAR} as the
@@ -48,7 +48,7 @@ install_apple_build_lease_traps
 export PLOZZ_ID_SUFFIX="${PLOZZ_ID_SUFFIX:-}"
 export PLOZZ_NAME_SUFFIX="${PLOZZ_NAME_SUFFIX:-}"
 export PLOZZ_PAIRING_SERVICE_TYPE="${PLOZZ_PAIRING_SERVICE_TYPE:-_plozz-pair._tcp}"
-export PLOZZ_URL_SCHEME="${PLOZZ_URL_SCHEME:-plozz}"
+export PLOZZ_URL_SCHEME="${PLOZZ_URL_SCHEME:-plozzle}"
 # tvOS entitlements paths — canonical by default. A --branded build overrides
 # these with the stripped variants (User Management + App Group removed) so a
 # fresh per-branch App ID can sign without those special capabilities.

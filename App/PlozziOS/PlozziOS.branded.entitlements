@@ -5,7 +5,7 @@
   Branded (per-branch, side-by-side) iOS build entitlements — see tools/deploy-ios.sh
   --branded. The iOS mirror of App/Resources/Plozz.branded.entitlements.
 
-  Deliberately EMPTY. A fresh per-branch App ID (com.thatcube.Plozz.<slug>) cannot
+  Deliberately EMPTY. A fresh per-branch App ID (com.kristofferr.Plozzle.<slug>) cannot
   auto-provision the canonical app's capabilities, and Xcode fails the build rather
   than warning:
 

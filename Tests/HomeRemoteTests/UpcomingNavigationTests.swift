@@ -178,7 +178,7 @@ final class UpcomingNavigationTests: XCTestCase {
 
     private func launch(sparse: Bool = true, extraArguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--upcoming-capture-fixture", "--capture-pinned",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"

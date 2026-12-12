@@ -11,7 +11,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
         continueAfterFailure = false
         for focusStyle in ["system", "highlight", "outlined"] {
             for portrait in [false, true] {
-                let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+                let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
                 app.launchArguments = [
                     "--live-jellyfin-home", "--live-home-context-menu", "--focus-style=\(focusStyle)",
                     "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -73,7 +73,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
                 object: nil
             )], timeout: 10), .completed)
         }
-        XCTAssertEqual(notify_post("com.thatcube.Plozz.live-home.\(runID).finish"), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(notify_post("com.kristofferr.Plozzle.live-home.\(runID).finish"), UInt32(NOTIFY_STATUS_OK))
         XCTAssertTrue(app.staticTexts["Real Home measured"].waitForExistence(timeout: 10))
     }
 
@@ -93,7 +93,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
             throw XCTSkip("Requires the authorized read-only live Home broker.")
         }
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--live-jellyfin-home", "--live-showcase-home"]
         app.launchEnvironment = [
             "PLOZZ_JELLYFIN_HOME_BROKER": broker + "/" + provider,
@@ -176,7 +176,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
         XCUIRemote.shared.press(.up)
         XCTAssertTrue(hero.exists && hero.hasFocus, "Up must return through the live rows to the Showcase hero.")
         let runID = try XCTUnwrap(app.launchEnvironment["PLOZZ_LIVE_HOME_RUN_ID"])
-        XCTAssertEqual(notify_post("com.thatcube.Plozz.live-home.\(runID).finish"), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(notify_post("com.kristofferr.Plozzle.live-home.\(runID).finish"), UInt32(NOTIFY_STATUS_OK))
         XCTAssertTrue(app.staticTexts["Real Home measured"].waitForExistence(timeout: 10))
         print("LIVE_SHOWCASE passed provider=\(provider) realLibrary=true readOnly=true rows=\(rows.count) shortRows=\(shortRows)")
     }
@@ -189,7 +189,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
             throw XCTSkip("Requires the explicitly authorized live profiling lane.")
         }
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         XCTAssertEqual(app.state, .runningForeground)
         let start = app.buttons["live-home-start"]
         XCTAssertTrue(start.waitForExistence(timeout: 35))
@@ -219,7 +219,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
         XCTAssertGreaterThan(rowDepth, 0, "Real data must include a horizontally navigable media row.")
         for _ in 0..<rowDepth { XCUIRemote.shared.press(.up) }
         XCTAssertTrue(hero.hasFocus)
-        XCTAssertEqual(notify_post("com.thatcube.Plozz.live-home.\(runID).navigation"), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(notify_post("com.kristofferr.Plozzle.live-home.\(runID).navigation"), UInt32(NOTIFY_STATUS_OK))
         for _ in 0..<3 {
             for _ in 0..<rowDepth { XCUIRemote.shared.press(.down) }
             XCTAssertFalse(hero.hasFocus)
@@ -230,7 +230,7 @@ final class LiveJellyfinHomeRemoteTests: XCTestCase {
             for _ in 0..<rowDepth { XCUIRemote.shared.press(.up) }
             XCTAssertTrue(hero.hasFocus)
         }
-        XCTAssertEqual(notify_post("com.thatcube.Plozz.live-home.\(runID).finish"), UInt32(NOTIFY_STATUS_OK))
+        XCTAssertEqual(notify_post("com.kristofferr.Plozzle.live-home.\(runID).finish"), UInt32(NOTIFY_STATUS_OK))
         XCTAssertTrue(app.staticTexts["Real Home measured"].waitForExistence(timeout: 10))
         #else
         throw XCTSkip("The live profiling lane is simulator-only.")

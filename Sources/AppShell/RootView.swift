@@ -263,7 +263,7 @@ public struct RootView: View {
             .map { $0.server.provider.displayName }
             .filter { seen.insert($0).inserted }
         return CrashReportContext.make(
-            bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.thatcube.Plozz",
+            bundleIdentifier: Bundle.main.bundleIdentifier ?? "com.kristofferr.Plozzle",
             version: AppInfo.marketingVersion,
             build: AppInfo.build,
             providers: providers,

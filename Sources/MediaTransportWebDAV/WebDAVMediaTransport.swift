@@ -420,7 +420,7 @@ final class WebDAVMediaTransportFileSystem: MediaTransportPreparationWarmingFile
                 )
             } catch TransportError.deliveryConnectionFailed {
                 try Task.checkCancellation()
-                Logger(subsystem: "com.thatcube.Plozz", category: "webdav")
+                Logger(subsystem: "com.kristofferr.Plozzle", category: "webdav")
                     .notice("Anonymous delivery connection failed; revalidating and resolving once before playback")
                 return try await openValidatedSource(for: locator, url: url)
             }

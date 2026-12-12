@@ -128,7 +128,7 @@ final class NavigationDestinationHandoffTests: XCTestCase {
 
     private func launchFixture(arguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--navigation-handoff-fixture"] + arguments
         app.launch()
         return app

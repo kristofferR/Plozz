@@ -115,7 +115,7 @@ public final class DetailSnapshotCache: Sendable {
     /// `.userInitiated` because a snapshot read backs a user-visible revisit paint;
     /// writes are coalesced by the caller so this queue stays light.
     private let ioQueue = DispatchQueue(
-        label: "com.thatcube.Plozz.DetailSnapshotCache.io",
+        label: "com.kristofferr.Plozzle.DetailSnapshotCache.io",
         qos: .userInitiated,
         attributes: .concurrent
     )

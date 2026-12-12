@@ -104,7 +104,7 @@ final class ProcessSignalPolicyTests: XCTestCase {
             // Loopback-only DSN: this test must never upload to the real service.
             let reporter = SentryCrashReporter(dsn: "https://public@127.0.0.1:1/1")
             let context = CrashReportContext.make(
-                bundleIdentifier: "com.thatcube.Plozz.tests",
+                bundleIdentifier: "com.kristofferr.Plozzle.tests",
                 version: "1",
                 build: "1",
                 providers: [],

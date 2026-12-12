@@ -140,7 +140,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
         throw XCTSkip("Simulator-only custom-row fixture.")
         #else
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--collection-row-editor-fixture", "--collection-row-isolated",
             "--collection-row-exit", "-AppleLanguages", "(en)"
@@ -267,7 +267,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
         #if !targetEnvironment(simulator)
         throw XCTSkip("Simulator-only custom-row fixture.")
         #else
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--collection-row-editor-fixture", "--collection-row-isolated", "-AppleLanguages", "(en)"
         ] + (existing ? ["--collection-row-existing"] : [])
@@ -319,7 +319,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testSavedRowSortAndFilterUseNativeMenusAndSurviveRelaunch() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--collection-row-editor-fixture", "--collection-row-existing", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -358,7 +358,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testContentPickerSummaryRemovalAndDonePreserveExistingRow() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--collection-row-editor-fixture", "--collection-row-existing", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -413,7 +413,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testExistingCollectionPreferencesAutosaveWithoutASaveButton() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--collection-row-editor-fixture", "--collection-row-existing", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -452,7 +452,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testBuiltInRowLayoutCanBeChangedAndRestoredWithRemote() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--home-section-editor-fixture", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -481,7 +481,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testHomeRowNameAutosavesWithKeyboardBackAndDone() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--home-section-editor-fixture", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -811,7 +811,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testCompactSkipDefaultMenuAndContentExceptions() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--skip-settings-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         defer { app.terminate() }
@@ -2284,7 +2284,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
 
     func testRowStyleShowsShowcaseFirstAndEditsRatingsInline() throws {
         #if targetEnvironment(simulator)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--view-customization-fixture", "--preview-row-style", "--preview-ratings-off",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -2448,7 +2448,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testHomeSectionAddActionsFillTheListAndReturnFocus() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--home-section-editor-fixture", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -2463,7 +2463,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     func testSingleHomeRowCanBeEditedAndRemoved() throws {
         #if targetEnvironment(simulator)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--home-section-editor-fixture", "--single-home-row", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -2645,7 +2645,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     }
 
     func testHomeSectionWarningDetailsAndRetryUseNativeControls() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--home-section-warning-fixture", "-AppleLanguages", "(en)"]
         app.launch()
         defer { app.terminate() }
@@ -2680,7 +2680,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
         continueAfterFailure = false
         let app: XCUIApplication
         if fromHoldMenu {
-            app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchArguments = ["--home-section-editor-fixture", "-AppleLanguages", "(en)"]
             app.launch()
         } else {
@@ -2787,7 +2787,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
         #if targetEnvironment(simulator)
         try XCTSkipUnless(ProcessInfo.processInfo.environment["PLOZZ_SETTINGS_REVIEW"] == "1")
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         defer { app.terminate() }
         for allowsHiding in [false, true] {
             app.launchArguments = ["--reorder-input-fixture"] + (allowsHiding ? ["--with-hidden-rows"] : [])
@@ -3205,7 +3205,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
 
     private func launchChannelSettingsFixture() -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--channel-settings-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         XCTAssertTrue(app.buttons["live-tv-create-custom-channel"].waitForExistence(timeout: 15),
@@ -3215,7 +3215,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
 
     private func launchSourcesNavigationFixture() -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--sources-navigation-fixture", "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
         ]
@@ -3226,7 +3226,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
     }
 
     func testLiveTVOverviewKeepsAllSourcesReachableAndAddInTheHeader() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--sources-navigation-fixture", "--settings-overview-fixture",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -3325,7 +3325,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
 
     func testGuidePreviewPlacementChangesOnlyOnSelection() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--sources-navigation-fixture", "--preview-settings-fixture",
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
@@ -3714,7 +3714,7 @@ final class SettingsWorkspaceRemoteTests: XCTestCase {
             "Requires the production app installed on a task-owned simulator."
         )
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         app.launchEnvironment["PLOZZ_SHOTS_SETTINGS"] = "1"
         app.launchEnvironment["PLOZZ_SHOTS_SETTINGS_NAVIGATION"] = style
         app.launchEnvironment["PLOZZ_SHOTS_SETTINGS_KIDS"] = kids

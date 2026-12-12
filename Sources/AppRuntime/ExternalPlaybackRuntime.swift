@@ -159,7 +159,7 @@ public final class ExternalPlaybackRuntime {
 
     public init(
         defaults: UserDefaults = .standard,
-        callbackScheme: String = (Bundle.main.bundleIdentifier ?? "com.thatcube.Plozz") + ".external-player",
+        callbackScheme: String = (Bundle.main.bundleIdentifier ?? "com.kristofferr.Plozzle") + ".external-player",
         canOpen: @escaping @MainActor (URL) -> Bool = { UIApplication.shared.canOpenURL($0) },
         open: @escaping @MainActor (URL) async -> Bool = { await UIApplication.shared.open($0) }
     ) {

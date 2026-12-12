@@ -24,7 +24,7 @@ final class DetailReturnFocusRemoteTests: XCTestCase {
     ) throws {
         continueAfterFailure = false
         for style in ["system", "highlight", "outlined"] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchArguments = ["--episode-breadcrumb-fixture", "--series-navigation", "--\(style)"] + arguments
             app.launch()
             defer { app.terminate() }
@@ -90,7 +90,7 @@ final class DetailReturnFocusRemoteTests: XCTestCase {
 
     func testEpisodeCastDirectionsRevealTheFocusedRow() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--episode-breadcrumb-fixture", "--series-navigation"]
         app.launch()
         defer { app.terminate() }
@@ -166,7 +166,7 @@ final class DetailReturnFocusRemoteTests: XCTestCase {
 
     private func checkSequentialNativeDetails(waitForTrailer: Bool) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--production-home-fixture", "--native-sidebar-home", "--library-detail-sequence"
         ]
@@ -257,7 +257,7 @@ final class DetailReturnFocusRemoteTests: XCTestCase {
     private func checkRapidReturn(showcase: Bool, libraryRows: Bool = false, repetitions: Int = 1) throws {
         continueAfterFailure = false
         let attach = ProcessInfo.processInfo.environment["PLOZZ_PERFORMANCE_ATTACH"] == "1"
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--top-bar-home", "--return-focus-trace"]
         if showcase { app.launchArguments.append("--immersive-home") }
         if libraryRows {
@@ -342,7 +342,7 @@ final class DetailReturnFocusRemoteTests: XCTestCase {
 
     private func checkRepeatedDetailVisits(showcase: Bool) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--production-home-fixture", "--pinned-home"]
         if showcase { app.launchArguments.append("--immersive-home") }
         app.launch()

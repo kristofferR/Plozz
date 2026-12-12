@@ -696,7 +696,7 @@ final class LiveTVPreviewIntroductionRemoteTests: XCTestCase {
         videoFixture: Bool = false
     ) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = [
             "--preview-introduction-fixture", "--preview-suite=\(suite)",
             "-AppleLanguages", "(en)", "-AppleLocale", "en_US"
@@ -716,12 +716,12 @@ final class LiveTVPreviewIntroductionRemoteTests: XCTestCase {
 
     private func assertFocused(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(element.waitForExistence(timeout: 15),
-                      XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost").debugDescription,
+                      XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost").debugDescription,
                       file: file, line: line)
         let focused = NSPredicate { _, _ in self.containsFocus(element) }
         XCTAssertEqual(XCTWaiter.wait(
             for: [XCTNSPredicateExpectation(predicate: focused, object: nil)], timeout: 5
-        ), .completed, XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost").debugDescription,
+        ), .completed, XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost").debugDescription,
                        file: file, line: line)
         XCTAssertGreaterThanOrEqual(element.frame.height, 50, file: file, line: line)
     }

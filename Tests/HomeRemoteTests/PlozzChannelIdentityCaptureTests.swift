@@ -7,7 +7,7 @@ final class PlozzChannelIdentityCaptureTests: XCTestCase {
         continueAfterFailure = false
         var referenceFrame: CGRect?
         for theme in ["dark", "light", "black"] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             app.launchArguments = ["--channel-identity-fixture"]
             app.launchEnvironment["PLOZZ_CHANNEL_IDENTITY_THEME"] = theme
             app.launch()

@@ -8,7 +8,7 @@ final class PlayerUpNextInteractionTests: XCTestCase {
     override func setUp() async throws {
         try await super.setUp()
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
     }
 
     private func openPausedPlayer(_ orientation: UIDeviceOrientation = .landscapeLeft, arguments: [String] = []) {

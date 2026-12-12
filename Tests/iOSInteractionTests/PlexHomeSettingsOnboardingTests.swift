@@ -3,7 +3,7 @@ import XCTest
 @MainActor
 final class PlexHomeSettingsOnboardingTests: XCTestCase {
     func testDeduplicatedLockedProfileAuthenticatesInsideTheSettingsChooser() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--plex-home-settings-onboarding-fixture"]
         app.launch()
         defer { app.terminate() }

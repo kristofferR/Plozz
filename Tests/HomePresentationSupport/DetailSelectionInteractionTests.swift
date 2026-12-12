@@ -77,9 +77,9 @@ final class DetailSelectionInteractionTests: XCTestCase {
 
     private func launch(_ flags: [String]) -> XCUIApplication {
         #if os(tvOS)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
         app.launchArguments = ["--detail-selection-fixture"] + flags
         app.launch()

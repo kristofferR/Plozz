@@ -70,7 +70,7 @@ final class GuideVerticalNavigationRemoteTests: XCTestCase {
 
     private func launchGuide(extraArguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--guide-navigation-fixture"] + extraArguments
         app.launch()
         assertSelected("Current 0", in: app)

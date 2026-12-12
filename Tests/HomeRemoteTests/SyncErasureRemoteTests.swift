@@ -4,7 +4,7 @@ import XCTest
 final class SyncErasureRemoteTests: XCTestCase {
     func testRemoteRequiresReviewAndFinalConfirmation() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--sync-erasure-fixture"]
         app.launch()
         defer { app.terminate() }
@@ -74,7 +74,7 @@ final class SyncErasureRemoteTests: XCTestCase {
 
     func testUnauthorizedRemoteReviewHasNoDestructiveFocusTarget() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--sync-erasure-fixture", "--sync-erasure-denied"]
         app.launch()
         defer { app.terminate() }

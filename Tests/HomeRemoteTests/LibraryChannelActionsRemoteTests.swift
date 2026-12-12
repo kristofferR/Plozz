@@ -9,7 +9,7 @@ final class LibraryChannelActionsRemoteTests: XCTestCase {
 
     func testDisplayMatchingIsOnlyAllowedAfterOpeningTheChannel() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-channel-actions", "--preview"]
         app.launch()
         defer { app.terminate() }
@@ -23,7 +23,7 @@ final class LibraryChannelActionsRemoteTests: XCTestCase {
 
     private func exerciseNavigation(guide: Bool, movie: Bool) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--library-channel-actions"]
             + (guide ? ["--guide"] : []) + (movie ? ["--movie"] : [])
         app.launch()

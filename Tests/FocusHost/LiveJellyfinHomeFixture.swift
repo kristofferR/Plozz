@@ -206,7 +206,7 @@ private final class LiveJellyfinHomeState: NSObject {
             var token: Int32 = 0
             let runID = ProcessInfo.processInfo.environment["PLOZZ_LIVE_HOME_RUN_ID"] ?? ""
             precondition(!runID.isEmpty, "Live Home requires an owned profiling run")
-            let result = notify_register_dispatch("com.thatcube.Plozz.live-home.\(runID)." + action, &token, .main) { [weak self] _ in
+            let result = notify_register_dispatch("com.kristofferr.Plozzle.live-home.\(runID)." + action, &token, .main) { [weak self] _ in
                 MainActor.assumeIsolated {
                     guard let self else { return }
                     if action == "navigation" {
@@ -385,7 +385,7 @@ final class SignInFirstFrameRun: NSObject, ObservableObject {
         return nil
     }
 
-    private static let suite = "com.thatcube.Plozz.FocusHost.first-frame"
+    private static let suite = "com.kristofferr.Plozzle.FocusHost.first-frame"
 
     private init(mode: Mode) {
         self.mode = mode

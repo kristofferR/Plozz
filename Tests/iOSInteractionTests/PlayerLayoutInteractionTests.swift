@@ -13,7 +13,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     private func assertContinueWatchingCardTaps(options: [String]) {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer {
             app.terminate()
             XCUIDevice.shared.orientation = .portrait
@@ -56,7 +56,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testChapterOpeningDoesNotFadeUntilARealScrollAndResetsOnReopen() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["--player-layout-fixture", "--chapter-scroll-fixture"]
         app.launch()
@@ -103,7 +103,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testLiveHeaderKeepsIdentityAndTimelineStableAcrossPlaybackStates() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer {
             app.terminate()
             XCUIDevice.shared.orientation = .portrait
@@ -168,7 +168,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testLivePanelsKeepTabSeparationInPortrait() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         XCUIDevice.shared.orientation = .portrait
         app.launchArguments = ["--player-layout-fixture", "--live-player", "--light"]
         app.launch()
@@ -190,7 +190,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testLiveAndVODUseMatchingNativeControlsAndEdgeSpacingAfterRotation() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer {
             app.terminate()
             XCUIDevice.shared.orientation = .portrait
@@ -248,7 +248,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     func testCompactLivePresentationRowDropsFullscreenCameraClearance() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-layout-fixture", "--live-presentation-row", "--capture-player-landscape"]
         app.launch()
         defer { app.terminate() }
@@ -278,7 +278,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testLevelMetersKeepEqualEdgeInsetsInBothLandscapeRotations() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         var previousInset: CGFloat?
         for mask in ["--capture-player-landscape", "--capture-player-landscape-left"] {
@@ -306,7 +306,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testOpeningInfoWithAMatchedSongKeepsTheVideoAndTabsInTheViewport() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         for mask in ["--capture-player-landscape", "--capture-player-landscape-left"] {
             app.launchArguments = ["--player-layout-fixture", "--matched-player-song", "--video", mask]
@@ -351,7 +351,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     func testLandscapePlayerMarginsInBothRotations() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         for live in [false, true] {
             let close = app.buttons[live ? "live-channel-close" : "Close player"]
@@ -449,7 +449,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testRotatingMovieKeepsQualityAccessibleAndMovesSpeedIntoPortraitMenu() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate(); XCUIDevice.shared.orientation = .portrait }
         app.launchArguments = ["--player-layout-fixture", "--populated-player", "--video"]
         if ProcessInfo.processInfo.environment["PLOZZ_CAPTURE_OPEN_MOVIE"] == "1" {
@@ -511,7 +511,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testLandscapePlayerCaptureFillsPhoneDisplay() throws {
         try XCTSkipUnless(UIDevice.current.userInterfaceIdiom == .phone)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-layout-fixture", "--capture-player-landscape", "--live-player"]
         app.launch()
         defer { app.terminate() }
@@ -531,7 +531,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testLiveInlineTimelineSeeksWithinTheBarAndPreservesChannelActions() {
         XCUIDevice.shared.orientation = .landscapeLeft
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-layout-fixture", "--live-player", "--light"]
         app.launch()
         defer {
@@ -571,7 +571,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testNativeFullscreenPlayerEdgeReferenceAfterRotation() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         XCUIDevice.shared.orientation = .landscapeLeft
         app.launchArguments = ["--player-layout-fixture", "--native-avkit", "--light"]
         app.launch()
@@ -608,7 +608,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testLivePanelsUseNativeMediaGlassInBothAppearances() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         XCUIDevice.shared.orientation = .landscapeLeft
         defer {
             app.terminate()
@@ -672,7 +672,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testPlaybackMenuKeepsNativeMediaContrastInBothAppearances() throws {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer {
             app.terminate()
             XCUIDevice.shared.orientation = .portrait
@@ -721,7 +721,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testSyncControlsLiveInsideSubtitlesAndRespectCapabilities() {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         for (subtitles, audio, speed) in [
             (true, false, true), (false, true, true), (true, true, true), (false, false, true), (true, true, false)
@@ -764,7 +764,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testBackgroundingCancelsScrubPresentation() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         XCUIDevice.shared.orientation = .portrait
         defer { app.terminate() }
         for playing in [false, true] {
@@ -789,7 +789,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testScrubbingShowsOnlyTimelineAndRestoresControlsWithoutMovingIt() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer {
             app.terminate()
             XCUIDevice.shared.orientation = .portrait
@@ -838,7 +838,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     private func assertInfoAndCastAppearance(whiteVideo: Bool) throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         let backdrop = whiteVideo ? "white" : "black"
         defer {
             app.terminate()
@@ -891,7 +891,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testPlaybackRolloversDoNotMoveTheScrubber() {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         for longVideo in [false, true] {
             app.launchArguments = ["--player-layout-fixture", "--timeline-rollovers"]
@@ -923,7 +923,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testTimeLabelsUseTheVideoDurationFromTheStart() {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         for longVideo in [false, true] {
             app.launchArguments = ["--player-layout-fixture"]
@@ -941,7 +941,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testNativeAVKitPlayerAppearanceInLightAndDark() {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer { app.terminate() }
         for appearance in ["light", "dark"] {
             app.launchArguments = ["--player-layout-fixture", "--native-avkit", "--\(appearance)"]
@@ -956,7 +956,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testPlayerLayoutAppearanceOverVideo() {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         defer {
             app.terminate()
             XCUIDevice.shared.orientation = .portrait
@@ -978,7 +978,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
 
     func testLightControlsRemainLegibleOverWhiteVideo() throws {
         XCUIDevice.shared.orientation = .portrait
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-layout-fixture", "--white-video", "--light"]
         app.launch()
         defer { app.terminate() }
@@ -994,7 +994,7 @@ final class PlayerLayoutInteractionTests: XCTestCase {
     }
 
     func testNativePlayerGeometryMatchesReferenceAndSurvivesRotation() throws {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--player-layout-fixture"]
         app.launch()
         defer {

@@ -8,7 +8,7 @@ final class HomeNavigationCaptureTests: XCTestCase {
             "Opt-in physical Home capture; requires an already-running Plozz on Home."
         )
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         XCTAssertNotEqual(app.state, .notRunning, "Launch the desired capture configuration first.")
         app.activate()
         let hero = app.buttons["home-hero-action-row"]

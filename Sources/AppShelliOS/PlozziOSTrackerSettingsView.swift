@@ -207,7 +207,7 @@ private struct TraktSettingsContent: View {
 
     private func connect() {
         if #available(iOS 17.4, *),
-           Bundle.main.bundleIdentifier == "com.thatcube.Plozz" {
+           Bundle.main.bundleIdentifier == "com.kristofferr.Plozzle" {
             service.connect { url, callback in
                 try await browser.authorize(url: url, callback: callback)
             }
@@ -284,7 +284,7 @@ private struct WetrakrSettingsContent: View {
     }
 
     private func connect() {
-        if #available(iOS 17.4, *), Bundle.main.bundleIdentifier == "com.thatcube.Plozz" {
+        if #available(iOS 17.4, *), Bundle.main.bundleIdentifier == "com.kristofferr.Plozzle" {
             service.connect { url, callback in try await browser.authorize(url: url, callback: callback) }
         } else {
             service.connect()

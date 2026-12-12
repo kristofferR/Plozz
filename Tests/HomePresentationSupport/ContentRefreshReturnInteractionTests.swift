@@ -8,9 +8,9 @@ final class ContentRefreshReturnInteractionTests: XCTestCase {
 
     func testWatchlistCustomRowOpensWhileRecentlyAddedIsPending() {
         #if os(tvOS)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
         app.launchArguments = ["--content-refresh-return-fixture", "--hold-recently-added"]
         app.launch()
@@ -47,7 +47,7 @@ final class ContentRefreshReturnInteractionTests: XCTestCase {
 
     #if os(tvOS)
     func testExplicitFourthEpisodeEntryPlaysFourthEpisodeDespiteFirstEpisodeResumePointer() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--content-refresh-return-fixture", "--refresh-series", "--refresh-enter-fourth-episode"]
         app.launch()
         defer { app.terminate() }
@@ -59,7 +59,7 @@ final class ContentRefreshReturnInteractionTests: XCTestCase {
     }
 
     func testReturningToStaleSeasonResumesPartialEpisodeThenPlaysItsSuccessor() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--content-refresh-return-fixture", "--refresh-series", "--stale-episode-reads"]
         app.launch()
         defer { app.terminate() }
@@ -79,9 +79,9 @@ final class ContentRefreshReturnInteractionTests: XCTestCase {
 
     private func exercise(series: Bool, navigation: Bool = false) throws {
         #if os(tvOS)
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         #else
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         #endif
         app.launchArguments = ["--content-refresh-return-fixture"]
         if series { app.launchArguments.append("--refresh-series") }

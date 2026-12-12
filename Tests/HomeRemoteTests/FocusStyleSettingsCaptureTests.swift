@@ -15,7 +15,7 @@ final class FocusStyleSettingsCaptureTests: XCTestCase {
             tree.name = "tvOS-display-settings"
             tree.lifetime = .keepAlways
             add(tree)
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
             for mode in ["production", "production-circle"] {
                 app.launchArguments = ["--focus-style-fixture", mode]
                 app.launch()

@@ -255,7 +255,7 @@ class Capture:
         recorder_limit = self.args.time_limit + READINESS_SECONDS + start_budget + 20
         for attempt in range(1, 4):
             self.status("preparing")
-            ready = "com.thatcube.Plozz.TraceReady." + uuid.uuid4().hex
+            ready = "com.kristofferr.Plozzle.TraceReady." + uuid.uuid4().hex
             listener, listener_log = self.launch(["notifyutil", "-1", ready], f"ready-{attempt}")
             time.sleep(0.2)
             trace = self.output / f"Recording-{attempt}.trace"
@@ -355,7 +355,7 @@ class Capture:
         raise RuntimeError("Three recordings failed readiness. No input sent.")
 
     def wait_for_start(self, recorder, recorder_log, attempt):
-        name = "com.thatcube.Plozz.TraceStart." + uuid.uuid4().hex
+        name = "com.kristofferr.Plozzle.TraceStart." + uuid.uuid4().hex
         listener, log = self.launch(["notifyutil", "-1", name], f"start-{attempt}")
         self.status("ready", acknowledge=True)
         self.report["startNotification"] = name
@@ -513,7 +513,7 @@ def main():
     parser.add_argument("-l", "--time-limit", type=duration, default=90)
     parser.add_argument("-t", "--template", help="Explicit Instruments template; default is CPU-only sampling.")
     parser.add_argument("-p", "--attach", help="Optional executable name within the installed bundle.")
-    parser.add_argument("--bundle-id", default="com.thatcube.Plozz")
+    parser.add_argument("--bundle-id", default="com.kristofferr.Plozzle")
     parser.add_argument("--output-dir", default=os.environ.get("PLOZZ_TRACE_DIR", ".build/device-traces"))
     parser.add_argument("--no-indicator", action="store_true", help="Explicit opt-out for older/release builds.")
     parser.add_argument("--auto-start", action="store_true",

@@ -93,7 +93,7 @@ final class ExternalPlayerTests: XCTestCase {
         for template in [
             "", "testplayer://play", "testplayer://{url}/{url}", "testplayer://{url}/{title}",
             "https://example.test?url={url}", "file:///{url}", "javascript:{url}",
-            "plozz://play?url={url}", "plozz-dev://play?url={url}",
+            "plozzle://play?url={url}", "plozz-dev://play?url={url}",
             "com.test.external-player://external-player?url={url}",
             "testplayer://user:password@play/{url}", "testplayer://play?url={url} "
         ] {

@@ -107,7 +107,7 @@ final class HardwareTierCaptureTests: XCTestCase {
     }
 
     private func launch(tier: String, arguments: [String]) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = arguments + ["-PlozzHardwareTier", tier]
         app.launch()
         return app

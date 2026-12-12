@@ -65,7 +65,7 @@ public final class PlaybackDiagnosticsSampler {
     /// is emitted once per NEW stall (the direct stutter signal correlated, in the
     /// coordinator's --console capture, with the `remux-av:`/`remux-tput:` lines).
     private var lastLoggedStallCount = 0
-    private static let playbackLog = Logger(subsystem: "com.thatcube.Plozz", category: "Playback")
+    private static let playbackLog = Logger(subsystem: "com.kristofferr.Plozzle", category: "Playback")
 
     /// `REMUX_STDOUT=1` mirrors the `remux-stall:` marker to stdout (prefixed
     /// `PLZREMUX `) so `devicectl --console` captures it — os_log alone isn't

@@ -17,8 +17,8 @@ import time
 import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIX = "com.thatcube.Plozz.first-run."
-CONTAINER = "iCloud.com.thatcube.Plozz.FirstRun"
+PREFIX = "com.kristofferr.Plozzle.first-run."
+CONTAINER = "iCloud.com.kristofferr.Plozzle.FirstRun"
 PLISTS = ["App/Resources/Info.plist", "App/PlozziOS/Info.plist"]
 OVERRIDES = [
     "PLOZZ_ID_SUFFIX", "PLOZZ_NAME_SUFFIX", "PLOZZ_PAIRING_SERVICE_TYPE", "PLOZZ_URL_SCHEME",

@@ -51,7 +51,7 @@ final class FirstRunCloudIsolationTests: XCTestCase {
                 format: .xml, options: 0
             )
         }
-        for data in [nil, Data(), try profile([]), try profile(["iCloud.com.thatcube.Plozz"])] {
+        for data in [nil, Data(), try profile([]), try profile(["iCloud.com.kristofferr.Plozzle"])] {
             XCTAssertFalse(CloudSyncEntitlementPolicy.permits(
                 container: testContainer, profileData: data, requiresProof: true
             ))
@@ -60,7 +60,7 @@ final class FirstRunCloudIsolationTests: XCTestCase {
             container: testContainer, profileData: try profile([testContainer]), requiresProof: true
         ))
         XCTAssertTrue(CloudSyncEntitlementPolicy.permits(
-            container: "iCloud.com.thatcube.Plozz", profileData: nil, requiresProof: false
+            container: "iCloud.com.kristofferr.Plozzle", profileData: nil, requiresProof: false
         ))
     }
 }

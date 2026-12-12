@@ -317,7 +317,7 @@ final class ViewCustomizationRemoteTests: XCTestCase {
     }
 
     private func launch(labels: Bool = false, previewNavigation: String? = nil) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--view-customization-fixture"]
         if labels { app.launchArguments.append("--labels") }
         if let previewNavigation {

@@ -37,7 +37,7 @@ final class PlayerPresentationBackRemoteTests: XCTestCase {
         guard let broker = ProcessInfo.processInfo.environment["PLOZZ_PLEX_STARTUP_BROKER"] else {
             throw XCTSkip("Requires the internal Plex startup broker.")
         }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--plex-play-startup"]
         app.launchEnvironment["PLOZZ_PLEX_STARTUP_BROKER"] = broker
         defer { app.terminate() }
@@ -206,7 +206,7 @@ final class PlayerPresentationBackRemoteTests: XCTestCase {
     }
 
     func testEpisodeEndingUnderUpNextHandsFocusToVersions() {
-        let signal = "com.thatcube.Plozz.up-next.end.\(UUID().uuidString)"
+        let signal = "com.kristofferr.Plozzle.up-next.end.\(UUID().uuidString)"
         let app = launch(extra: ["--player-up-next-versions", "--player-up-next-ends"],
                          environment: ["PLOZZ_UP_NEXT_END_NOTIFICATION": signal])
         defer { app.terminate() }
@@ -288,7 +288,7 @@ final class PlayerPresentationBackRemoteTests: XCTestCase {
     }
 
     private func launch(extra: [String] = [], environment: [String: String] = [:]) -> XCUIApplication {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--player-presentation-back-fixture"] + extra
         app.launchEnvironment.merge(environment) { _, new in new }
         app.launch()

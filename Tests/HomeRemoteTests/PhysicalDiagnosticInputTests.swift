@@ -6,11 +6,11 @@ final class PhysicalDiagnosticInputTests: XCTestCase {
     func testExistingLiveTVRevealsOnlyCategories() throws {
         let environment = ProcessInfo.processInfo.environment
         guard environment["PLOZZ_CAPTURE_LIVE_TV_CATEGORIES"] == "1",
-              environment["PLOZZ_CAPTURE_BUNDLE_ID"] == "com.thatcube.Plozz" else {
+              environment["PLOZZ_CAPTURE_BUNDLE_ID"] == "com.kristofferr.Plozzle" else {
             throw XCTSkip("Explicit category-navigation check in the foreground physical app only.")
         }
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         XCTAssertEqual(app.state, .runningForeground, "Do not launch or replace the user's app.")
         let guideButtons = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ OR identifier BEGINSWITH %@",
@@ -90,10 +90,10 @@ final class PhysicalDiagnosticInputTests: XCTestCase {
 
     func testExistingLiveTVPublishesSavedChannels() throws {
         guard ProcessInfo.processInfo.environment["PLOZZ_CAPTURE_LIVE_TV_LOADING"] == "1",
-              ProcessInfo.processInfo.environment["PLOZZ_CAPTURE_BUNDLE_ID"] == "com.thatcube.Plozz" else {
+              ProcessInfo.processInfo.environment["PLOZZ_CAPTURE_BUNDLE_ID"] == "com.kristofferr.Plozzle" else {
             throw XCTSkip("Explicit saved-playlist loading check in the foreground physical app only.")
         }
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
         XCTAssertEqual(app.state, .runningForeground)
         guard app.state == .runningForeground else { return }
         defer {
@@ -250,7 +250,7 @@ final class PhysicalDiagnosticInputTests: XCTestCase {
         XCTAssertTrue(target.exists && target.hasFocus, "Do not move focus or press a different control.")
         guard target.exists && target.hasFocus else { return }
 
-        let notification = "com.thatcube.Plozz.DiagnosticInput.\(UUID().uuidString)"
+        let notification = "com.kristofferr.Plozzle.DiagnosticInput.\(UUID().uuidString)"
         let recording = XCTestExpectation(description: "Parent confirms sustained recording")
         var token: Int32 = 0
         let status = notify_register_dispatch(notification, &token, .main) { _ in recording.fulfill() }

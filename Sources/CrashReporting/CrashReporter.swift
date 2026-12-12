@@ -6,7 +6,7 @@ import Foundation
 /// It must never contain PII, auth tokens, server URLs/hostnames, media titles,
 /// or profile names — just the coarse facts needed to triage a crash.
 public struct CrashReportContext: Sendable {
-    /// Sentry "release" identifier, e.g. `com.thatcube.Plozz@1.4.0+1004`.
+    /// Sentry "release" identifier, e.g. `com.kristofferr.Plozzle@1.4.0+1004`.
     public var releaseName: String
     /// Marketing version, e.g. `1.4.0`.
     public var version: String

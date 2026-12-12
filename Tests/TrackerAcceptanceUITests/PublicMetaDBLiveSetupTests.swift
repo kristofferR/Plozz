@@ -3,7 +3,7 @@ import XCTest
 #if os(tvOS)
 @MainActor
 final class PublicMetaDBLiveSetupTests: XCTestCase {
-    private let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz")
+    private let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle")
 
     func testNormalOnboarding() throws {
         continueAfterFailure = false

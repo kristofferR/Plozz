@@ -115,7 +115,7 @@ private final class SystemExternalPlaybackExecution: ExternalPlaybackExecutionLe
     }
 
     static func acquire(title: String, player: ExternalPlayer, bytes: Int64) async throws -> any ExternalPlaybackExecutionLease {
-        let identifier = "\(Bundle.main.bundleIdentifier ?? "com.thatcube.Plozz").external-stream.\(UUID().uuidString)"
+        let identifier = "\(Bundle.main.bundleIdentifier ?? "com.kristofferr.Plozzle").external-stream.\(UUID().uuidString)"
         let admission = ExternalPlaybackAdmission()
         let receive = admission.receiver()
         let registered = BGTaskScheduler.shared.register(forTaskWithIdentifier: identifier, using: .main) { task in

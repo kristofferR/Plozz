@@ -9,7 +9,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
 
     func testMediaServerRowsUseCompactSharedBrandsAndNeutralControls() throws {
         for options in [[], ["--light"]] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
             app.launchArguments = ["--source-settings", "--server-sources"] + options
             app.launch()
             defer { app.terminate() }
@@ -35,7 +35,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
 
     func testBrowsingPreferencesRemainAvailableWhenSourcesAreLockedOrFailToLoad() {
         for condition in ["--source-kids-locked", "--source-load-fails"] {
-            let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+            let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
             app.launchArguments = ["--source-settings", condition]
             app.launch()
             defer { app.terminate() }
@@ -55,7 +55,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
     }
 
     func testMediaServerRowsOpenTheProfileEditorForTheirAccountNotTheirGuideEnrollment() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--source-settings", "--server-sources"]
         app.launch()
         defer { app.terminate() }
@@ -71,7 +71,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
     }
 
     func testHeaderAddAndSourceRowsOpenOnlyTheirOwnDestinations() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--source-settings", "--configured-sources", "--catalog-sources"]
         app.launch()
         defer { app.terminate() }
@@ -126,7 +126,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
     }
 
     func testBrowsingDrillInRowsUseStandardPaddedTouchTargets() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--source-settings", "--configured-sources"]
         app.launch()
         defer { app.terminate() }
@@ -149,7 +149,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
     }
 
     func testBrowsingChoicesChangeInlineAndSaveImmediately() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--source-settings", "--configured-sources"]
         app.launch()
         defer { app.terminate() }
@@ -174,7 +174,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
     }
 
     func testChannelNameCleanupUpdatesPreviewAndPersistsWithoutSourceRequests() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--source-settings", "--configured-sources", "--channel-name-samples"]
         app.launch()
         defer { app.terminate() }
@@ -199,7 +199,7 @@ final class LiveTVSettingsInteractionTests: XCTestCase {
     }
 
     func testRootAutomaticToggleAndFifthSourceStayIndependent() {
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.PresentationHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.PresentationHost")
         app.launchArguments = ["--source-settings", "--configured-sources", "--many-sources", "--automatic-channels"]
         app.launch()
         defer { app.terminate() }

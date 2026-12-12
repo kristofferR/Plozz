@@ -10,7 +10,7 @@ import notify
 enum DiagnosticRecordingPhase: String, CaseIterable {
     case preparing, ready, recording, saving, finished, failed
 
-    var notification: String { "\(Bundle.main.bundleIdentifier ?? "com.thatcube.Plozz").Diagnostics.\(rawValue)" }
+    var notification: String { "\(Bundle.main.bundleIdentifier ?? "com.kristofferr.Plozzle").Diagnostics.\(rawValue)" }
     var acknowledgement: String { notification + ".visible" }
     var lifetime: TimeInterval {
         switch self {

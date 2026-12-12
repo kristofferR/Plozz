@@ -38,7 +38,7 @@ final class EpisodeBreadcrumbRemoteTests: XCTestCase {
         holds: [TimeInterval] = [1, 1, 1]
     ) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--episode-breadcrumb-fixture", "--series-navigation", "--episode-menu", style]
             + (descriptionsOnFocus ? ["--descriptions-on-focus"] : [])
             + (trace ? ["--trace-menu-appearance"] : [])
@@ -229,7 +229,7 @@ final class EpisodeBreadcrumbRemoteTests: XCTestCase {
 
     private func loadingSeriesApp(extraArguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--episode-breadcrumb-fixture", "--series-navigation", "--delayed-series-entry"] + extraArguments
         app.launch()
         let play = app.buttons["detail-hero-play"]
@@ -241,7 +241,7 @@ final class EpisodeBreadcrumbRemoteTests: XCTestCase {
 
     private func loadingRequestApp(extraArguments: [String] = []) -> XCUIApplication {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--episode-breadcrumb-fixture", "--series-navigation", "--request-primary"] + extraArguments
         app.launch()
         let request = app.buttons["detail-hero-request"]
@@ -272,7 +272,7 @@ final class EpisodeBreadcrumbRemoteTests: XCTestCase {
 
     private func verifyBreadcrumb(fromShow: Bool, upcoming: Bool = false) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--episode-breadcrumb-fixture"] + (fromShow ? ["--from-show"] : [])
         if upcoming { app.launchArguments.append("--upcoming") }
         app.launch()

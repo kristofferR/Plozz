@@ -4,7 +4,7 @@ import XCTest
 final class PlayerInfoRevealRemoteTests: XCTestCase {
     func testRemoteJumpShowsOnlyTheRegularTimelineByDefault() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--player-presentation-back-fixture", "--observe-jump-timeline"]
         app.launch()
         defer { app.terminate() }
@@ -28,7 +28,7 @@ final class PlayerInfoRevealRemoteTests: XCTestCase {
 
     private func exerciseSkipDismissal(kind: String, label: String, end: Int, delayed: Bool = false) throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--player-presentation-back-fixture", "--player-marker=\(kind)"]
         if delayed { app.launchArguments.append("--delayed-skip") }
         app.launch()
@@ -67,7 +67,7 @@ final class PlayerInfoRevealRemoteTests: XCTestCase {
 
     func testFirstDownWarmRepeatsAndReopenKeepFocusAndRestingGeometry() throws {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--player-presentation-back-fixture", "--player-info-reopen"]
         app.launch()
         defer { app.terminate() }

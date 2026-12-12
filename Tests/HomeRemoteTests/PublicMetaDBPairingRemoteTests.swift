@@ -7,7 +7,7 @@ final class PublicMetaDBPairingRemoteTests: XCTestCase {
     override func setUp() {
         super.setUp()
         continueAfterFailure = false
-        app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
     }
 
     override func tearDown() {

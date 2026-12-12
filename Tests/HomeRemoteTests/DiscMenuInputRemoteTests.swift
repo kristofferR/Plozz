@@ -4,7 +4,7 @@ import XCTest
 final class DiscMenuInputRemoteTests: XCTestCase {
     func testOneSelectActivatesAndDirectionsNeverActivate() {
         continueAfterFailure = false
-        let app = XCUIApplication(bundleIdentifier: "com.thatcube.Plozz.FocusHost")
+        let app = XCUIApplication(bundleIdentifier: "com.kristofferr.Plozzle.FocusHost")
         app.launchArguments = ["--disc-menu-input-fixture"]
         app.launch()
         defer { app.terminate() }
